@@ -8,8 +8,10 @@ from pathlib import Path
 
 try:
     from scripts.frontmatter_io import load_markdown
+    from scripts.instagram_optimizer import build_instagram_metadata
 except ModuleNotFoundError:
     from frontmatter_io import load_markdown
+    from instagram_optimizer import build_instagram_metadata
 
 
 def main() -> int:
@@ -28,21 +30,18 @@ def main() -> int:
         if str(meta.get("status", "")).lower() != "approved":
             continue
         title = str(meta.get("title", "")).strip()
-        summary = str(meta.get("summary", "")).strip()
         slug = str(meta.get("slug", path.stem)).strip()
         country = str(meta.get("country", "")).strip()
         region = str(meta.get("region", "")).strip()
-        disclosure = str(meta.get("disclosure_text", "")).strip()
-        caption = f"{title}\n\n{summary}\n\nRead the full story in KANNIVIA Journal."
-        if disclosure:
-            caption += f"\n\n{disclosure}"
+        ig_meta = build_instagram_metadata(meta)
         packages.append({
             "slug": slug,
             "title": title,
             "country": country,
             "region": region,
-            "caption": caption,
-            "alt_text": meta.get("alt_text", ""),
+            "caption": ig_meta["default_caption"],
+            "instagram": ig_meta,
+            "alt_text": ig_meta["alt_text"],
             "media_files": meta.get("media_files", []),
             "publish_channels": meta.get("publish_channels", []),
             "status": "approved_for_human_scheduling",

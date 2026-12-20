@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Newsletter — KANNIVIA Dispatch" description="Subscribe to KANNIVIA Dispatch, a fortnightly digest and editor's note.">
+  <p class="eyebrow">KANNIVIA Dispatch</p>
+  <h1>Fortnightly newsletter</h1>
+  <p class="lead">
+    Every two weeks: new stories, three curated links, one editor’s note, and a reader question —
+    no daily spam.
+  </p>
+
+  <div class="card" style="max-width: 520px; margin-top: 1.5rem;">
+    <h2 style="margin-bottom: 0.4rem;">Subscribe</h2>
+    <p style="color: var(--muted); margin-top: 0;">
+      Connect your free newsletter provider (e.g., Buttondown, Beehiiv, or Substack) by replacing
+      this placeholder with the provider’s embed form action before launch.
+    </p>
+    <form method="post" action="#" onsubmit="return false;" aria-label="Newsletter signup placeholder">
+      <label for="email" style="display: block; font-weight: 600; margin-bottom: 0.35rem;">
+        Email address
+      </label>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          disabled
+          style="flex: 1; min-width: 200px; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 4px;"
+        />
+        <button
+          type="submit"
+          disabled
+          style="padding: 0.55rem 1.1rem; background: var(--forest); color: #faf8f4; border: none; border-radius: 4px; opacity: 0.65; cursor: not-allowed;"
+        >
+          Coming soon
+        </button>
+      </div>
+    </form>
+  </div>
+</BaseLayout>

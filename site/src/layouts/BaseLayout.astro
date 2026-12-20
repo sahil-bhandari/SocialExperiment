@@ -6,7 +6,7 @@ interface Props {
 
 const {
   title,
-  description = 'KANNIVIA is an independent English-language travel and cultural journal reporting on people, places, cultures, and histories worldwide.',
+  description = 'KANNIVIA is an independent English-language travel and cultural journal documenting architecture, landscapes, streets, terrain, light, seasons, and spatial history.',
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -33,8 +33,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:site_name" content="KANNIVIA" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,15 +74,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <div class="container footer-inner">
         <div>
           <p class="footer-brand">KANNIVIA</p>
-          <p class="footer-note">Stories from the world, told closer.</p>
+          <p class="footer-note">Places, observed more closely.</p>
           <p class="footer-meta">
-            Independent travel and cultural journalism. Based in Goa, India.
+            Independent travel and cultural journal. © 2026 KANNIVIA. Original text &amp; graphics unless otherwise credited.
           </p>
         </div>
         <div class="footer-links">
           <a href="/editorial-charter">Editorial Charter</a>
           <a href="/contact">Corrections &amp; Contact</a>
           <a href="/newsletter">Newsletter</a>
+          <a href="https://www.instagram.com/kannivia/" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.youtube.com/@kannivia" rel="noopener noreferrer">YouTube</a>
         </div>
       </div>
     </footer>
@@ -110,6 +116,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         color: var(--ink);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         line-height: 1.65;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
       h1,
@@ -225,9 +237,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .main-content {
+        flex: 1;
         padding-top: 2.75rem;
         padding-bottom: 4rem;
-        min-height: 62vh;
       }
 
       .section {
@@ -383,8 +395,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         }
 
         .hero-motif {
-          max-width: 180px;
-          justify-self: start;
+          max-width: 150px;
+          justify-self: center;
+          margin-top: 0.5rem;
         }
       }
 

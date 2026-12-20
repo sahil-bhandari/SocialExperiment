@@ -1,0 +1,68 @@
+name: KANNIVIA Buffer scheduling (manual approval required)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_schedule:
+        description: "Set true only after reviewing the social pack and approving every post"
+        required: true
+        type: boolean
+        default: false
+      force_duplicates:
+        description: "Allow posts already in the scheduling ledger to be queued again"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  schedule-approved-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Rebuild and audit the social pack
+        run: |
+          python scripts/audit_content.py --content content/stories --report reports/editorial-audit.md
+          python scripts/build_social_pack.py --content content/stories --out reports/social-pack
+      - name: Dry run (default)
+        if: ${{ inputs.confirm_schedule != true }}
+        run: python scripts/schedule_buffer.py
+      - name: Queue approved posts in Buffer
+        if: ${{ inputs.confirm_schedule == true }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+        run: |
+          if [ "${{ inputs.force_duplicates }}" = "true" ]; then
+            python scripts/schedule_buffer.py --confirm --force --ledger data/buffer-scheduled.jsonl
+          else
+            python scripts/schedule_buffer.py --confirm --ledger data/buffer-scheduled.jsonl
+          fi
+      - name: Persist Buffer scheduling ledger
+        if: ${{ inputs.confirm_schedule == true && success() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/buffer-scheduled.jsonl
+          git diff --cached --quiet || git commit -m "Record approved Buffer queue entries"
+          git push
+      - name: Upload review and scheduling records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kannivia-buffer-run-${{ github.run_number }}
+          path: |
+            reports/editorial-audit.md
+            reports/social-pack/
+            reports/buffer-scheduled.jsonl
+          if-no-files-found: ignore

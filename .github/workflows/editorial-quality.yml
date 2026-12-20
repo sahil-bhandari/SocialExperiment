@@ -1,0 +1,35 @@
+name: KANNIVIA editorial quality gate
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install checks
+        run: pip install -r requirements.txt
+      - name: Run editorial audit
+        run: python scripts/audit_content.py --content content/stories --report reports/editorial-audit.md
+      - name: Run tests
+        run: pytest -q
+      - name: Upload editorial report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kannivia-editorial-audit
+          path: reports/editorial-audit.md
+          if-no-files-found: ignore

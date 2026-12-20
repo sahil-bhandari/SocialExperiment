@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Home">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Global travel &amp; culture journal</p>
+      <h1>Stories from the world, told closer.</h1>
+      <p class="lead">
+        KANNIVIA is an independent English-language journal exploring the people, places, cultures,
+        and histories behind destinations — reported from Goa and worldwide through named local
+        contributors and transparent desk research.
+      </p>
+      <div class="link-row">
+        <a class="cta-link" href="/editorial-charter">Read our Editorial Charter</a>
+        <a href="/stories">Explore reporting modes</a>
+      </div>
+    </div>
+
+    <svg
+      class="hero-motif"
+      viewBox="0 0 260 260"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="130" cy="130" r="118" stroke="#18352E" stroke-opacity="0.18" stroke-width="1" />
+      <circle cx="130" cy="130" r="92" stroke="#18352E" stroke-opacity="0.22" stroke-width="1" />
+      <circle cx="130" cy="130" r="66" stroke="#18352E" stroke-opacity="0.28" stroke-width="1" />
+      <circle cx="130" cy="130" r="40" stroke="#18352E" stroke-opacity="0.34" stroke-width="1" />
+      <line x1="12" y1="130" x2="248" y2="130" stroke="#18352E" stroke-opacity="0.15" stroke-width="1" />
+      <line x1="130" y1="12" x2="130" y2="248" stroke="#18352E" stroke-opacity="0.15" stroke-width="1" />
+      <path
+        d="M36 184C68 118 118 68 206 54"
+        stroke="#A85432"
+        stroke-width="1.75"
+        stroke-linecap="round"
+      />
+      <path
+        d="M54 206C98 156 154 102 224 78"
+        stroke="#18352E"
+        stroke-opacity="0.55"
+        stroke-width="1.2"
+        stroke-dasharray="4 5"
+      />
+      <circle cx="76" cy="127" r="3.5" fill="#18352E" />
+      <circle cx="130" cy="79" r="3.5" fill="#A85432" />
+      <circle cx="186" cy="59" r="3.5" fill="#18352E" />
+      <circle cx="206" cy="54" r="4.5" fill="#A85432" />
+    </svg>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">How we report</p>
+    <h2>Three transparent reporting labels</h2>
+    <div class="card-grid">
+      <article class="card">
+        <span class="badge">On the Ground</span>
+        <h3>Firsthand reporting</h3>
+        <p>A reporter personally visited and documented the location with original notes, dates, and media.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Local Correspondent</span>
+        <h3>Named local voices</h3>
+        <p>A named contributor with firsthand local knowledge reported the story, with verified sources and consent.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Research Desk</span>
+        <h3>Source-led explainers</h3>
+        <p>Built from attributed public records and remote interviews — never represented as a personal visit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice section">
+    <strong>Launching soon:</strong> Our first reporting slate is currently in research and
+    fact-checking. Stories are published only after sources, rights, and editorial review are
+    complete. <a href="/newsletter">Learn about KANNIVIA Dispatch</a> for launch updates.
+  </section>
+</BaseLayout>

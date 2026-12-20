@@ -7,8 +7,8 @@ Scope: **Instagram, YouTube, Website (Vercel planned), and Newsletter** (Pintere
 - [ ] **Day 1:** Run exact, phonetic, and similar trademark searches for `KANNIVIA` (IP India, WIPO); check domain and handle availability on Instagram and YouTube. Do not call the name legally cleared yet.
 - [x] **Day 2:** Initialize `kannivia-publishing-ops` (`SocialExperiment`) with starter kit, Gitflow (`main` / `develop`), CI checks, brand assets (`assets/brand/`), and Buffer Free connected (`instagram` business + `youtube` channel, `2 / 3` slots used).
 - [x] **Day 3:** Configured Instagram (`@kannivia`, Creator / Digital creator, bio & avatar live) and YouTube (`@kannivia`, name & description live; avatar, banner & watermark stored in `assets/brand/`). *(Add Vercel site link once confirmed.)*
-- [x] **Day 4:** Astro + TypeScript website in `site/` (UI polished, Content Collection, `404`, sitemap, `robots.txt`) deployed on Vercel.
-- [ ] **Day 5:** Confirm Story 1 (Goa everyday market) access, source list, interview plan, and permissions.
+- [x] **Day 4:** Astro + TypeScript website in `site/` (UI polished, Content Collection, `404`, sitemap, `robots.txt`) live at **`https://kannivia.vercel.app`**.
+- [ ] **Day 5:** Confirm Story 1 (Goa everyday market) access, source list, interview plan, and permissions using [story1-goa-fieldwork-sheet.md](story1-goa-fieldwork-sheet.md).
 - [ ] **Day 6:** Film/report Story 1; record original notes, visit date, source links, and media rights.
 - [ ] **Day 7:** Draft Story 1, run `scripts/audit_content.py`, optionally run `scripts/ai_review.py`, fact-check manually, and decide whether to publish.
 

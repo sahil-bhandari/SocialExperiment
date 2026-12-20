@@ -1,37 +1,64 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const stories = await getCollection(
+  'stories',
+  ({ data }) => data.status === 'approved' || data.status === 'published'
+);
 ---
 
 <BaseLayout title="Stories" description="Published reporting, essays, interviews, and practical guides from KANNIVIA.">
-  <p class="eyebrow">Journal</p>
-  <h1>Stories</h1>
-  <p class="lead">
-    Every published story carries a reporting label, byline, source list, fact-check date, and
-    accessible image descriptions.
-  </p>
+  <section class="prose">
+    <p class="eyebrow">Journal</p>
+    <h1>Stories</h1>
+    <p class="lead">
+      Every published story carries a reporting label, byline, source list, fact-check date, and
+      accessible image descriptions.
+    </p>
+  </section>
 
-  <div class="notice">
-    <strong>No published stories yet.</strong> Our inaugural reporting slate (covering Goa,
-    Portugal, and Japan) is currently in research and verification. We do not publish drafts or
-    unverified briefs.
-  </div>
+  {stories.length === 0 ? (
+    <div class="notice">
+      <strong>No published stories yet.</strong> Our inaugural reporting slate (covering Goa,
+      Portugal, and Japan) is currently in research and verification. We do not publish drafts or
+      unverified briefs.
+    </div>
+  ) : (
+    <div class="card-grid">
+      {stories.map((story) => (
+        <article class="card">
+          <span class="badge">{story.data.reporting_label}</span>
+          <h2>
+            <a href={`/stories/${story.data.slug}`}>{story.data.title}</a>
+          </h2>
+          <p>{story.data.summary}</p>
+          <p class="card-muted">
+            {story.data.location}, {story.data.country} · By {story.data.author}
+          </p>
+        </article>
+      ))}
+    </div>
+  )}
 
-  <h2>Upcoming reporting modes</h2>
-  <div class="card-grid">
-    <article class="card">
-      <span class="badge">On the Ground</span>
-      <h3>South Asia — Goa</h3>
-      <p>Everyday local life, markets, foodways, and seasonal rhythms reported firsthand.</p>
-    </article>
-    <article class="card">
-      <span class="badge">Local Correspondent</span>
-      <h3>Europe — Portugal</h3>
-      <p>Community spaces and daily routines reported by named local residents and writers.</p>
-    </article>
-    <article class="card">
-      <span class="badge">Research Desk</span>
-      <h3>East Asia — Japan</h3>
-      <p>Attributed explainers exploring neighbourhood routines and visitor etiquette.</p>
-    </article>
-  </div>
+  <section class="section-sm">
+    <h2>Upcoming reporting modes</h2>
+    <div class="card-grid">
+      <article class="card">
+        <span class="badge">On the Ground</span>
+        <h3>South Asia — Goa</h3>
+        <p>Everyday local life, markets, foodways, and seasonal rhythms reported firsthand.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Local Correspondent</span>
+        <h3>Europe — Portugal</h3>
+        <p>Community spaces and daily routines reported by named local residents and writers.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Research Desk</span>
+        <h3>East Asia — Japan</h3>
+        <p>Attributed explainers exploring neighbourhood routines and visitor etiquette.</p>
+      </article>
+    </div>
+  </section>
 </BaseLayout>

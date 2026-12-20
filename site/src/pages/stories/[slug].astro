@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const stories = await getCollection(
+    'stories',
+    ({ data }) => data.status === 'approved' || data.status === 'published'
+  );
+  return stories.map((story) => ({
+    params: { slug: story.data.slug },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const { Content } = await render(story);
+---
+
+<BaseLayout title={story.data.title} description={story.data.summary}>
+  <article class="prose">
+    <p class="eyebrow">
+      {story.data.region} · {story.data.country} · {story.data.location}
+    </p>
+    <span class="badge">{story.data.reporting_label}</span>
+    <h1>{story.data.title}</h1>
+    <p class="lead">{story.data.summary}</p>
+    <p class="card-muted">
+      By {story.data.author}
+      {story.data.fact_checked_on ? ` · Fact-checked on ${story.data.fact_checked_on}` : ''}
+    </p>
+
+    <div class="section-sm">
+      <Content />
+    </div>
+
+    {story.data.source_urls.length > 0 && (
+      <section class="section-sm">
+        <h2>Sources</h2>
+        <ul>
+          {story.data.source_urls.map((url) => (
+            <li>
+              <a href={url} rel="noopener noreferrer">{url}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {story.data.disclosure !== 'none' && (
+      <div class="notice">
+        <strong>Disclosure:</strong> {story.data.disclosure}
+      </div>
+    )}
+  </article>
+</BaseLayout>

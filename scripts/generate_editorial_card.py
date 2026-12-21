@@ -10,14 +10,14 @@ import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-# Approved VERAVIA palette
-BG_FOREST = (24, 53, 46)       # #18352E
-SAGE_RING = (54, 88, 78)       # subtle concentric ring tint
-SAGE_GRID = (44, 74, 65)       # subtle hairline grid
-LINEN = (250, 248, 244)        # #FAF8F4
-MIST = (206, 218, 210)         # #CEDAD2
-TERRACOTTA = (168, 84, 50)     # #A85432
-SAND_GOLD = (218, 198, 166)    # #DAC6A6
+# Approved VERAVIA 60-30-10 Editorial Palette
+BG_FOREST = (246, 243, 238)    # #F6F3EE Warm Alabaster (60% primary background)
+SAGE_RING = (211, 217, 211)    # subtle muted contour ring tint
+SAGE_GRID = (224, 227, 222)    # subtle hairline grid
+LINEN = (35, 36, 38)           # #232426 Deep Charcoal Ink (30% primary text)
+MIST = (84, 88, 86)            # muted charcoal-sage secondary body copy
+TERRACOTTA = (184, 139, 106)   # #B88B6A Brushed Terracotta / Warm Sand accent
+SAND_GOLD = (94, 113, 97)      # #5E7161 Muted Forest Sage signature accent
 
 WIN_FONTS = Path(r"C:\Windows\Fonts")
 

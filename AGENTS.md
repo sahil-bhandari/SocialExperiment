@@ -9,8 +9,8 @@ Always follow these rules when drafting, editing, auditing, or preparing any VER
 - Do not modify approved brand positioning without explicit owner approval.
 
 ## Visual & Copy Consistency
-- **Consistent frames, UI & fonts:** Use `scripts/generate_editorial_card.py` tokens across typographic cards (forest green `#18352E`, warm linen `#FAF8F4`, terracotta `#A85432`, sage hairline frame; Georgia serif headlines, Arial sans-serif labels/metadata).
-- **Saved photo watermark & frame:** Use `scripts/apply_photo_frame.py` on every future photo/illustration post (`dark` theme for photos, `light` theme for linen backgrounds) — outer hairline frame, optional top-left place/date eyebrow (only when place-specific), bottom-left `V E R A V I A` wordmark + descriptor, and bottom-right transparent `K` monogram watermark (`assets/brand/veravia-youtube-watermark-150x150.png`).
+- **Consistent frames, UI & fonts:** Use `scripts/generate_editorial_card.py` tokens across typographic cards following the **60–30–10 rule** (60% Warm Alabaster `#F6F3EE` background, 30% Deep Charcoal Ink `#232426` text/negative space, 10% Muted Forest Sage `#5E7161` & Brushed Terracotta/Warm Sand `#B88B6A` accents; muted saturation, never neon; Georgia serif headlines, Arial sans-serif labels/metadata).
+- **Saved photo watermark & frame:** Use `scripts/apply_photo_frame.py` on every future photo/illustration post (`dark` theme for photos, `light` theme for alabaster/linen backgrounds) — outer hairline frame, optional top-left place/date eyebrow (only when place-specific), bottom-left `V E R A V I A` wordmark + descriptor, and bottom-right transparent `V` monogram watermark (`assets/brand/veravia-youtube-watermark-150x150.png`).
 - **No issue numbers** on posts or graphics unless explicitly requested.
 - **Location only when place-specific:** Only include a city/country/region label when the post is specifically about that place; omit location labels on general journal announcements.
 - **Do not print "Places, not people":** Keep places-not-people as an internal editorial standard, not visible slogan text on graphics or posts.

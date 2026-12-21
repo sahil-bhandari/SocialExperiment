@@ -47,24 +47,24 @@ def apply_frame(
 
     pad = 42
     if theme == "light":
-        frame_color = (24, 53, 46, 85)       # forest green hairline on linen
-        dash_color = (168, 84, 50, 220)      # terracotta accent
-        ink_primary = (24, 53, 46, 235)      # #18352E
-        ink_muted = (88, 97, 91, 215)        # #58615B
-        wm_tint = True
+        frame_color = (94, 113, 97, 95)      # #5E7161 muted sage hairline on alabaster
+        dash_color = (184, 139, 106, 230)    # #B88B6A brushed terracotta accent
+        ink_primary = (35, 36, 38, 240)      # #232426 deep charcoal ink
+        ink_muted = (94, 113, 97, 220)       # #5E7161 muted forest sage
+        wm_color = (35, 36, 38)
     else:
         for y in range(220):
-            alpha = int(70 * (1 - y / 220) ** 1.6)
-            od.line([(0, y), (W, y)], fill=(24, 53, 46, alpha))
+            alpha = int(68 * (1 - y / 220) ** 1.6)
+            od.line([(0, y), (W, y)], fill=(35, 36, 38, alpha))
         for y in range(H - 280, H):
             t = (y - (H - 280)) / 280
-            alpha = int(135 * (t ** 1.5))
-            od.line([(0, y), (W, y)], fill=(24, 53, 46, alpha))
-        frame_color = (250, 248, 244, 115)   # warm linen hairline
-        dash_color = (218, 198, 166, 230)    # warm sand accent
-        ink_primary = (250, 248, 244, 235)   # #FAF8F4
-        ink_muted = (218, 224, 219, 210)
-        wm_tint = False
+            alpha = int(130 * (t ** 1.5))
+            od.line([(0, y), (W, y)], fill=(35, 36, 38, alpha))
+        frame_color = (246, 243, 238, 125)   # #F6F3EE warm alabaster hairline
+        dash_color = (184, 139, 106, 235)    # #B88B6A brushed terracotta accent
+        ink_primary = (246, 243, 238, 240)   # #F6F3EE warm alabaster
+        ink_muted = (218, 222, 217, 215)
+        wm_color = (246, 243, 238)
 
     od.rectangle([pad, pad, W - pad, H - pad], outline=frame_color, width=2)
 
@@ -81,18 +81,14 @@ def apply_frame(
 
     if watermark_path.exists():
         wm = Image.open(watermark_path).convert("RGBA").resize((68, 68), Image.Resampling.LANCZOS)
-        r, g, b, a = wm.split()
-        a = a.point(lambda p: int(p * 0.78))
-        if wm_tint:
-            # Recolor light watermark strokes to deep forest green on light backgrounds
-            wm = Image.merge("RGBA", (
-                Image.new("L", wm.size, 24),
-                Image.new("L", wm.size, 53),
-                Image.new("L", wm.size, 46),
-                a,
-            ))
-        else:
-            wm = Image.merge("RGBA", (r, g, b, a))
+        _r, _g, _b, a = wm.split()
+        a = a.point(lambda p: int(p * 0.80))
+        wm = Image.merge("RGBA", (
+            Image.new("L", wm.size, wm_color[0]),
+            Image.new("L", wm.size, wm_color[1]),
+            Image.new("L", wm.size, wm_color[2]),
+            a,
+        ))
         overlay.alpha_composite(wm, (W - pad - 24 - 68, H - pad - 18 - 68))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

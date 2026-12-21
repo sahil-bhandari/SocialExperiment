@@ -199,35 +199,45 @@ def render_about_card(
     draw = ImageDraw.Draw(img)
     _draw_chrome(draw, W, H, scale, footer, footer_left)
 
-    font_eyebrow = _load_font("arialbd.ttf", 23 * scale)
-    font_headline = _load_font("georgia.ttf", 72 * scale)
-    font_label = _load_font("arialbd.ttf", 24 * scale)
-    font_body = _load_font("georgia.ttf", 31 * scale)
+    font_eyebrow = _load_font("arialbd.ttf", 22 * scale)
+    font_headline = _load_font("georgia.ttf", 70 * scale)
+    font_num = _load_font("georgiai.ttf", 38 * scale)
+    font_label = _load_font("arialbd.ttf", 22 * scale)
+    font_body = _load_font("georgia.ttf", 28 * scale)
 
     left = 110 * scale
-    max_w = W - 2 * left
+    right = W - left
+    max_w = right - left
 
-    y_eyebrow = int(H * 0.40)
-    draw.line([(left, y_eyebrow - 28 * scale), (left + 64 * scale, y_eyebrow - 28 * scale)], fill=TERRACOTTA, width=6)
+    y_eyebrow = int(H * 0.37)
+    draw.line([(left, y_eyebrow - 26 * scale), (left + 64 * scale, y_eyebrow - 26 * scale)], fill=TERRACOTTA, width=6)
     draw.text((left, y_eyebrow), eyebrow.upper(), fill=SAND_GOLD, font=font_eyebrow)
 
-    y_cur = y_eyebrow + 50 * scale
+    y_cur = y_eyebrow + 48 * scale
     draw.text((left, y_cur), headline, fill=LINEN, font=font_headline)
-    y_cur += 108 * scale
+    y_cur += 116 * scale
 
     rows = items or [
         ("Environment & form", "Essays and visual notes grounded in architecture, landscapes, streets, terrain, light, and spatial history."),
         ("Calm pacing", "Fewer dispatches, observed more closely — with transparent sources and clear editorial labels."),
         ("Independent", "No sponsored praise, no crowded itineraries, and no borrowed slogans."),
     ]
-    for label, desc in rows:
-        draw.line([(left, y_cur - 18 * scale), (left + 40 * scale, y_cur - 18 * scale)], fill=TERRACOTTA, width=4)
-        draw.text((left, y_cur), label.upper(), fill=SAND_GOLD, font=font_label)
-        y_cur += 44 * scale
-        for line in _wrap_text(draw, desc, font_body, int(max_w * 0.96)):
-            draw.text((left, y_cur), line, fill=MIST, font=font_body)
-            y_cur += 44 * scale
-        y_cur += 36 * scale
+    text_x = left + 92 * scale
+    text_w = right - text_x
+    for idx, (label, desc) in enumerate(rows, start=1):
+        # Refined hairline divider above each row (Swiss / print-index layout)
+        draw.line([(left, y_cur), (right, y_cur)], fill=SAGE_RING, width=2)
+        draw.line([(left, y_cur), (left + 58 * scale, y_cur)], fill=TERRACOTTA, width=4)
+
+        row_top = y_cur + 28 * scale
+        draw.text((left, row_top + 2 * scale), f"0{idx}", fill=TERRACOTTA, font=font_num)
+        draw.text((text_x, row_top), label.upper(), fill=SAND_GOLD, font=font_label)
+
+        body_y = row_top + 38 * scale
+        for line in _wrap_text(draw, desc, font_body, text_w):
+            draw.text((text_x, body_y), line, fill=LINEN, font=font_body)
+            body_y += 40 * scale
+        y_cur = body_y + 34 * scale
 
     final = img.resize((width, height), resample=Image.Resampling.LANCZOS)
     out_path.parent.mkdir(parents=True, exist_ok=True)

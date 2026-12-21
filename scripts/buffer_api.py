@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Buffer GraphQL and media-upload client used by KANNIVIA's scheduler."""
+"""Small Buffer GraphQL and media-upload client used by VERAVIA's scheduler."""
 from __future__ import annotations
 
 import base64
@@ -101,25 +101,44 @@ def upload_asset(path: Path, organization_id: str, token: str | None = None) -> 
     return asset
 
 
+MAX_ASSETS_PER_POST = 4
+
+
 def create_post(
     *, text: str, channel_id: str, scheduling_type: str = "automatic",
-    asset: dict[str, str] | None = None, token: str | None = None,
+    asset: dict[str, str] | None = None,
+    assets: list[dict[str, str]] | None = None,
+    service: str | None = None,
+    instagram_type: str = "post",
+    token: str | None = None,
 ) -> dict[str, Any]:
-    """Queue a post. asset is {'kind': 'image'|'video'|'document', 'id': '...'} or None."""
+    """Queue a post with 0..4 assets ({'kind': 'image'|'video'|'document', 'id': '...'})."""
     if scheduling_type not in {"automatic", "notification"}:
         raise BufferAPIError(f"Unsupported scheduling type: {scheduling_type}")
+    items: list[dict[str, str]] = list(assets) if assets is not None else ([asset] if asset else [])
+    if len(items) > MAX_ASSETS_PER_POST:
+        raise BufferAPIError(f"Too many assets ({len(items)}); maximum supported is {MAX_ASSETS_PER_POST}.")
     assets_arg = ""
-    if asset:
-        kind = asset.get("kind", "").lower()
-        if kind not in {"image", "video", "document"} or not asset.get("id"):
-            raise BufferAPIError("Asset must include kind=image|video|document and a non-empty id.")
-        assets_arg = f", assets: [{{ {kind}: {{ id: {gql_string(asset['id'])} }} }}]"
+    if items:
+        rendered: list[str] = []
+        for item in items:
+            kind = item.get("kind", "").lower()
+            if kind not in {"image", "video", "document"} or not item.get("id"):
+                raise BufferAPIError("Asset must include kind=image|video|document and a non-empty id.")
+            rendered.append(f"{{ {kind}: {{ id: {gql_string(item['id'])} }} }}")
+        assets_arg = f", assets: [{', '.join(rendered)}]"
+    metadata_arg = ""
+    if (service or "").lower() == "instagram":
+        ig_type = instagram_type.lower()
+        if ig_type not in {"post", "story", "reel"}:
+            raise BufferAPIError(f"Unsupported Instagram post type: {instagram_type}")
+        metadata_arg = f", metadata: {{ instagram: {{ type: {ig_type}, shouldShareToFeed: true }} }}"
     query = f'''mutation CreatePost {{
       createPost(input: {{
         text: {gql_string(text)},
         channelId: {gql_string(channel_id)},
         schedulingType: {scheduling_type},
-        mode: addToQueue{assets_arg}
+        mode: addToQueue{assets_arg}{metadata_arg}
       }}) {{
         ... on PostActionSuccess {{ post {{ id text dueAt assets {{ id mimeType }} }} }}
         ... on MutationError {{ message }}

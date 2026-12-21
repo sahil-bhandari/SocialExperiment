@@ -19,8 +19,9 @@ const { Content } = await render(story);
 
 <BaseLayout title={story.data.title} description={story.data.summary}>
   <article class="prose">
+    <p><a href="/stories">&larr; Back to Stories</a></p>
     <p class="eyebrow">
-      {story.data.region} · {story.data.country} · {story.data.location}
+      {story.data.region}{story.data.location ? ` · ${story.data.location}` : ''}
     </p>
     <span class="badge">{story.data.reporting_label}</span>
     <h1>{story.data.title}</h1>

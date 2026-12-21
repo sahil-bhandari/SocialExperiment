@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kannivia.vercel.app/sitemap-index.xml
+Sitemap: https://veravia.vercel.app/sitemap-index.xml

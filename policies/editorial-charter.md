@@ -1,6 +1,6 @@
-# KANNIVIA Editorial Charter
+# VERAVIA Editorial Charter
 
-KANNIVIA is an independent travel and cultural journal. We report on places, people, culture, history and the forces shaping communities.
+VERAVIA is an independent travel and cultural journal. We report on places, people, culture, history and the forces shaping communities.
 
 ## Core standards
 

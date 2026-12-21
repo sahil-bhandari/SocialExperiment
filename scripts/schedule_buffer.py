@@ -66,16 +66,27 @@ def channel_for_service(channels: list[dict[str, Any]], service: str) -> dict[st
     return candidates[0]
 
 
-def pick_asset(post: dict[str, Any]) -> dict[str, str] | None:
+MAX_MEDIA_FILES = 4
+
+
+def pick_assets(post: dict[str, Any]) -> list[dict[str, str]]:
     files = post.get("media_files") or []
-    if not files:
-        return None
-    if len(files) > 1:
-        raise BufferAPIError(f"Post {post.get('slug')} has multiple media_files. This starter accepts one media file per post; create separate carousel support after validating platform requirements.")
-    path = (ROOT / str(files[0])).resolve()
-    if ROOT not in path.parents:
-        raise BufferAPIError(f"Media path must stay inside the repository: {files[0]}")
-    return {"path": str(path), "kind": media_kind(path)}  # type: ignore[dict-item]
+    if len(files) > MAX_MEDIA_FILES:
+        raise BufferAPIError(
+            f"Post {post.get('slug')} has {len(files)} media_files; maximum supported per post is {MAX_MEDIA_FILES}."
+        )
+    resolved: list[dict[str, str]] = []
+    for entry in files:
+        path = (ROOT / str(entry)).resolve()
+        if ROOT not in path.parents:
+            raise BufferAPIError(f"Media path must stay inside the repository: {entry}")
+        resolved.append({"path": str(path), "kind": media_kind(path)})
+    return resolved
+
+
+def pick_asset(post: dict[str, Any]) -> dict[str, str] | None:
+    items = pick_assets(post)
+    return items[0] if items else None
 
 
 def main() -> int:
@@ -133,16 +144,17 @@ def main() -> int:
             scheduling_type = "automatic"
             if str(channel.get("service", "")).lower() == "instagram" and str(channel.get("type", "")).lower() == "profile":
                 scheduling_type = "notification"
-            asset_arg = None
-            media = pick_asset(post)
-            if media:
+            media_items = pick_assets(post)
+            uploaded_assets: list[dict[str, str]] = []
+            for media in media_items:
                 asset = upload_asset(Path(media["path"]), org["id"])
-                asset_arg = {"kind": media["kind"], "id": asset["id"]}
+                uploaded_assets.append({"kind": media["kind"], "id": asset["id"]})
             result = create_post(
                 text=caption,
                 channel_id=channel["id"],
                 scheduling_type=scheduling_type,
-                asset=asset_arg,
+                assets=uploaded_assets or None,
+                service=str(service),
             )
             ledger_row = {
                 "slug": slug,

@@ -2,7 +2,7 @@
 title: "Goa beyond the postcard: what an everyday market tells us about place"
 slug: goa-everyday-market
 summary: "Story 1 brief: an on-the-ground look at food, work, seasonal produce, and everyday routines in a local Goa market."
-author: "KANNIVIA Editorial Desk"
+author: "VERAVIA Editorial Desk"
 region: "South Asia"
 country: "India"
 location: "Goa"

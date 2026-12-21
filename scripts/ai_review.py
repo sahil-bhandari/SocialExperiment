@@ -36,7 +36,7 @@ def main() -> int:
 
     path = Path(args.story)
     metadata, body = load_markdown(path)
-    model = os.getenv("KANNIVIA_OLLAMA_MODEL", "gemma3:1b")
+    model = os.getenv("VERAVIA_OLLAMA_MODEL", "gemma3:1b")
     source_notes = "\n".join(str(x) for x in metadata.get("source_urls", []))
     prompt_path = Path("prompts/ai_editor_review.txt")
     base_instructions = prompt_path.read_text(encoding="utf-8") if prompt_path.exists() else "Review cautiously; do not invent facts or sources."

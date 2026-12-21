@@ -22,7 +22,7 @@ publish_channels:
 media_files:
   - "assets/posts/arrival-veravia.png"
   - "assets/posts/arrival-veravia-02-about.png"
-alt_text: "Two-slide deep forest green VERAVIA editorial carousel with sage hairline frame, contour rings, and terracotta route arc. Slide 1 reads 'Places, observed more closely.' Slide 2 outlines what the journal publishes: environment and form, calm pacing, and independent editorial standards."
+alt_text: "Two-slide Warm Alabaster VERAVIA editorial carousel with muted sage hairline frame, contour rings, and brushed terracotta route arc. Slide 1 reads 'Places, observed more closely.' Slide 2 is a numbered index (01–03) outlining what the journal publishes: environment and form, calm pacing, and independent editorial standards."
 ---
 
 Every place holds a quieter record than the one seen in passing.

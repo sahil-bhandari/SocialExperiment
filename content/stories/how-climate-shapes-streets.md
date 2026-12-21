@@ -24,7 +24,7 @@ media_files:
   - "assets/posts/climate-shapes-streets-02.png"
   - "assets/posts/climate-shapes-streets-03.png"
   - "assets/posts/climate-shapes-streets-04.png"
-alt_text: "Four-slide deep forest green VERAVIA editorial carousel with sage hairline frame and terracotta route arc. Slide 1 reads 'How climate writes the shape of a street.' Slide 2 covers deep eaves, narrow lanes, and local stone. Slide 3 covers verandahs, courtyards, and latticework. Slide 4 closes with how to read roof pitch, street width, and stone when walking."
+alt_text: "Four-slide Warm Alabaster VERAVIA editorial carousel with muted sage hairline frame and brushed terracotta route arc. Slide 1 reads 'How climate writes the shape of a street.' Slide 2 covers deep eaves, narrow lanes, and local stone. Slide 3 covers verandahs, courtyards, and latticework. Slide 4 closes with how to read roof pitch, street width, and stone when walking."
 ---
 
 Before a map explains a town, its roof edges and street widths already tell half the story.

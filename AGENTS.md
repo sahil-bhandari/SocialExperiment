@@ -5,7 +5,7 @@ Always follow these rules when drafting, editing, auditing, or preparing any VER
 ## Editorial Positioning
 - **Places, not people:** Focus strictly on architecture, landscapes, streets, terrain, light, seasons, and spatial history.
 - **No personality profiles:** Do not write interviews, biographies, or individual-focused profiles.
-- **Tone:** Original, restrained international editorial writing. Do not imitate existing travel brand slogans or use `®` with `VERAVIA` prior to trademark registration.
+- **Tone:** Original, restrained international travel & story journal writing (not newsroom/hard-reporting language; avoid calling VERAVIA "reporters" or "journalism"). Do not imitate existing travel brand slogans or use `®` with `VERAVIA` prior to trademark registration.
 - Do not modify approved brand positioning without explicit owner approval.
 
 ## Visual & Copy Consistency

@@ -239,8 +239,8 @@ def render_about_card(
 
     rows = items or [
         ("Environment & form", "Essays and visual notes grounded in architecture, landscapes, streets, terrain, light, and spatial history."),
-        ("Calm pacing", "Fewer dispatches, written with patience, verified records, and lasting attention to detail."),
-        ("Independent", "Original journalism across borders. Quietly reported, clearly sourced, and free from noise."),
+        ("Calm pacing", "Fewer stories, shared with patience, real detail, and lasting attention to place."),
+        ("Global perspective", "Original travel stories across borders. Thoughtfully gathered, visually calm, and free from noise."),
     ]
     text_x = left + 92 * scale
     text_w = right - text_x

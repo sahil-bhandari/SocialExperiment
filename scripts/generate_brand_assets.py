@@ -95,9 +95,31 @@ def make_banner(out_path: Path, width: int = 2560, height: int = 1440) -> None:
     img.save(out_path, format="JPEG", quality=93, optimize=True)
 
 
+def make_rect_logo(out_path: Path, width: int = 960, height: int = 200) -> None:
+    """Create a transparent rectangular VERAVIA wordmark lockup PNG."""
+    scale = 2
+    W, H = width * scale, height * scale
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    # Subtle vertical Brushed Terracotta accent bar
+    bar_x = 18 * scale
+    d.rectangle([bar_x, 34 * scale, bar_x + 8 * scale, H - 34 * scale], fill=(184, 139, 106, 240))
+
+    f_wm = _font("arialbd.ttf", 74 * scale)
+    f_sub = _font("georgiai.ttf", 34 * scale)
+    tx = 52 * scale
+    d.text((tx, 26 * scale), "V  E  R  A  V  I  A", fill=(35, 36, 38, 255), font=f_wm)
+    d.text((tx + 2 * scale, 122 * scale), "Independent travel & cultural journal", fill=(94, 113, 97, 255), font=f_sub)
+
+    final = img.resize((width, height), Image.Resampling.LANCZOS)
+    final.save(out_path, format="PNG", optimize=True)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     make_watermark(OUT / "veravia-youtube-watermark-150x150.png")
+    make_rect_logo(OUT / "veravia-logo-rect-transparent.png")
     make_avatar(OUT / "veravia-avatar.jpg")
     make_banner(OUT / "veravia-youtube-banner.jpg")
     print("Generated Veravia brand assets in assets/brand/")

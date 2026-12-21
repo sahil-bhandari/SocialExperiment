@@ -1,4 +1,4 @@
-# KANNIVIA AI Use Policy
+# VERAVIA AI Use Policy
 
 AI may assist with organisation, readability, headline alternatives, metadata, accessibility suggestions and aggregate audience analysis.
 

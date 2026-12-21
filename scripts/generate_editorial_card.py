@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate crisp 1080x1350 (4:5) KANNIVIA editorial typography cards locally.
+"""Generate crisp 1080x1350 (4:5) VERAVIA editorial typography cards locally.
 
-Uses KANNIVIA's approved palette (#18352E forest, #FAF8F4 linen, #A85432 terracotta)
+Uses VERAVIA's approved palette (#18352E forest, #FAF8F4 linen, #A85432 terracotta)
 and system fonts (Georgia / Arial). Outputs anti-aliased PNG via 2x supersampling.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-# Approved KANNIVIA palette
+# Approved VERAVIA palette
 BG_FOREST = (24, 53, 46)       # #18352E
 SAGE_RING = (54, 88, 78)       # subtle concentric ring tint
 SAGE_GRID = (44, 74, 65)       # subtle hairline grid
@@ -62,7 +62,7 @@ def render_card(
     headline: str,
     subcopy: str,
     footer: str = "",
-    footer_left: str = "KANNIVIA JOURNAL",
+    footer_left: str = "VERAVIA JOURNAL",
     width: int = 1080,
     height: int = 1350,
 ) -> Path:
@@ -106,7 +106,7 @@ def render_card(
     max_w = W - 2 * left
 
     # Top wordmark
-    wordmark = "K  A  N  N  I  V  I  A"
+    wordmark = "V  E  R  A  V  I  A"
     draw.text((left, 112 * scale), wordmark, fill=LINEN, font=font_wordmark)
     draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
 
@@ -144,7 +144,7 @@ def render_card(
 
 
 def _draw_chrome(draw: ImageDraw.ImageDraw, W: int, H: int, scale: int, footer: str, footer_left: str):
-    """Draw consistent KANNIVIA outer frame, contour motif, wordmark, and footer."""
+    """Draw consistent VERAVIA outer frame, contour motif, wordmark, and footer."""
     pad = 96 * scale
     draw.rectangle([pad // 2, pad // 2, W - pad // 2, H - pad // 2], outline=SAGE_RING, width=2)
 
@@ -171,7 +171,7 @@ def _draw_chrome(draw: ImageDraw.ImageDraw, W: int, H: int, scale: int, footer: 
     font_footer = _load_font("arial.ttf", 24 * scale)
 
     left = 110 * scale
-    draw.text((left, 112 * scale), "K  A  N  N  I  V  I  A", fill=LINEN, font=font_wordmark)
+    draw.text((left, 112 * scale), "V  E  R  A  V  I  A", fill=LINEN, font=font_wordmark)
     draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
 
     y_foot = H - 150 * scale
@@ -189,7 +189,7 @@ def render_about_card(
     headline: str = "What we publish.",
     items: list[tuple[str, str]] | None = None,
     footer: str = "",
-    footer_left: str = "KANNIVIA JOURNAL",
+    footer_left: str = "VERAVIA JOURNAL",
     width: int = 1080,
     height: int = 1350,
 ) -> Path:
@@ -238,7 +238,7 @@ def render_about_card(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=["cover", "about"], default="cover")
-    parser.add_argument("--out", default="assets/posts/arrival-kannivia.png")
+    parser.add_argument("--out", default="assets/posts/arrival-veravia.png")
     parser.add_argument("--eyebrow", default="Introduction")
     parser.add_argument("--headline", default="Places, observed more closely.")
     parser.add_argument(
@@ -246,7 +246,7 @@ def main() -> int:
         default="Architecture, landscapes, streets, terrain, light, and spatial history.",
     )
     parser.add_argument("--footer", default="")
-    parser.add_argument("--footer-left", default="KANNIVIA JOURNAL")
+    parser.add_argument("--footer-left", default="VERAVIA JOURNAL")
     args = parser.parse_args()
     if args.variant == "about":
         saved = render_about_card(

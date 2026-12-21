@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Buffer GraphQL and media-upload client used by KANNIVIA's scheduler."""
+"""Small Buffer GraphQL and media-upload client used by VERAVIA's scheduler."""
 from __future__ import annotations
 
 import base64

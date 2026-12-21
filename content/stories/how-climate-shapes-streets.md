@@ -2,7 +2,7 @@
 title: "How climate writes the shape of a street"
 slug: how-climate-shapes-streets
 summary: "Shade, rainfall, wind corridors, and local stone leave a legible blueprint in the proportions of streets and buildings."
-author: "KANNIVIA Editorial Desk"
+author: "VERAVIA Editorial Desk"
 region: "Global"
 country: "Global"
 location: ""
@@ -13,7 +13,7 @@ human_approved_by: "sahil-bhandari"
 human_editor_reviewed_on: "2026-12-20"
 source_urls:
   - "https://en.wikipedia.org/wiki/Vernacular_architecture"
-  - "https://kannivia.vercel.app"
+  - "https://veravia.vercel.app"
 fact_checked_on: "2026-12-20"
 media_rights: "original"
 disclosure: "none"
@@ -24,7 +24,7 @@ media_files:
   - "assets/posts/climate-shapes-streets-02.png"
   - "assets/posts/climate-shapes-streets-03.png"
   - "assets/posts/climate-shapes-streets-04.png"
-alt_text: "Four-slide deep forest green KANNIVIA editorial carousel with sage hairline frame and terracotta route arc. Slide 1 reads 'How climate writes the shape of a street.' Slide 2 covers deep eaves, narrow lanes, and local stone. Slide 3 covers verandahs, courtyards, and latticework. Slide 4 closes with how to read roof pitch, street width, and stone when walking."
+alt_text: "Four-slide deep forest green VERAVIA editorial carousel with sage hairline frame and terracotta route arc. Slide 1 reads 'How climate writes the shape of a street.' Slide 2 covers deep eaves, narrow lanes, and local stone. Slide 3 covers verandahs, courtyards, and latticework. Slide 4 closes with how to read roof pitch, street width, and stone when walking."
 ---
 
 Before a map explains a town, its roof edges and street widths already tell half the story.

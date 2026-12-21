@@ -25,18 +25,18 @@ def test_blocks_personality_profile_slogan_and_engagement_bait(tmp_path: Path):
         """title: "Meet the chef"
 slug: bad-story
 summary: "Belong anywhere with this guaranteed viral guide."
-author: "KANNIVIA"
+author: "VERAVIA"
 region: "South Asia"
 country: "India"
 reporting_label: "RESEARCH DESK"
 status: "draft"
 source_urls:
-  - "https://kannivia.vercel.app"
+  - "https://veravia.vercel.app"
 fact_checked_on: "2026-12-20"
 media_rights: "original"
 disclosure: "none"
 ai_assisted: true""",
-        "An interview with a local chef. Like and share! KANNIVIA® promises guaranteed viral reach.",
+        "An interview with a local chef. Like and share! VERAVIA® promises guaranteed viral reach.",
     )
     errors, _notes = audit_file(story, register_path=reg, repo_root=tmp_path)
     joined = "\n".join(errors)
@@ -58,13 +58,13 @@ def test_missing_media_asset_in_register_blocks_audit(tmp_path: Path):
         """title: "Quiet stone steps"
 slug: quiet-stone-steps
 summary: "Laterite steps after monsoon rain."
-author: "KANNIVIA"
+author: "VERAVIA"
 region: "South Asia"
 country: "India"
 reporting_label: "RESEARCH DESK"
 status: "audit_passed"
 source_urls:
-  - "https://kannivia.vercel.app"
+  - "https://veravia.vercel.app"
 fact_checked_on: "2026-12-20"
 media_rights: "original"
 disclosure: "none"
@@ -87,13 +87,13 @@ def test_approved_status_requires_human_approver(tmp_path: Path):
         """title: "Laterite walls"
 slug: laterite-walls
 summary: "Light across stone walls in Goa."
-author: "KANNIVIA"
+author: "VERAVIA"
 region: "South Asia"
 country: "India"
 reporting_label: "RESEARCH DESK"
 status: "approved"
 source_urls:
-  - "https://kannivia.vercel.app"
+  - "https://veravia.vercel.app"
 fact_checked_on: "2026-12-20"
 media_rights: "original"
 disclosure: "none"
@@ -116,7 +116,7 @@ def test_corpus_similarity_flags_duplicate_passage(tmp_path: Path):
 
 
 def test_read_image_dimensions_on_watermark_png():
-    watermark = ROOT / "assets" / "brand" / "kannivia-youtube-watermark-150x150.png"
+    watermark = ROOT / "assets" / "brand" / "veravia-youtube-watermark-150x150.png"
     assert read_image_dimensions(watermark) == (150, 150)
 
 
@@ -128,7 +128,7 @@ def test_instagram_optimizer_respects_hashtag_cap_and_variants():
         "country": "India",
         "region": "South Asia",
         "story_type": "manifesto",
-        "media_files": ["assets/posts/arrival-kannivia.jpg"],
+        "media_files": ["assets/posts/arrival-veravia.jpg"],
         "alt_text": "Sunlit Goa wall with palm shadows, no people.",
     }
     ig = build_instagram_metadata(meta)
@@ -151,7 +151,7 @@ def test_performance_tracker_empty_and_partial_rows(tmp_path: Path):
     partial_csv = tmp_path / "partial.csv"
     partial_csv.write_text(
         "post_id,publication_date,format,topic,reach,non_follower_reach,views,avg_watch_seconds,likes,comments,saves,shares,profile_visits,follower_conversions,website_clicks,hashtags,caption_variant,notes\n"
-        "p1,2026-12-21,portrait_image_1080x1350,architecture,1000,,1200,,40,2,15,5,,1,8,#Kannivia,editorial_hook,\n",
+        "p1,2026-12-21,portrait_image_1080x1350,architecture,1000,,1200,,40,2,15,5,,1,8,#Veravia,editorial_hook,\n",
         encoding="utf-8",
     )
     report = generate_report(load_rows(partial_csv))

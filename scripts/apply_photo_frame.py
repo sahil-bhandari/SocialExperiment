@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Apply KANNIVIA's saved photographic watermark and editorial hairline frame.
+"""Apply VERAVIA's saved photographic watermark and editorial hairline frame.
 
 Produces a crisp 1080x1350 (4:5) JPEG with:
 - Delicate outer hairline frame
 - Subtle edge gradient for legibility (optional, dark theme for photos)
 - Optional top-left place/date eyebrow (only when post is place-specific)
-- Bottom-left KANNIVIA wordmark + descriptor
-- Bottom-right transparent circular K monogram watermark
+- Bottom-left VERAVIA wordmark + descriptor
+- Bottom-right transparent circular V monogram watermark
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_WATERMARK = ROOT / "assets" / "brand" / "kannivia-youtube-watermark-150x150.png"
+DEFAULT_WATERMARK = ROOT / "assets" / "brand" / "veravia-youtube-watermark-150x150.png"
 WIN_FONTS = Path(r"C:\Windows\Fonts")
 
 
@@ -76,7 +76,7 @@ def apply_frame(
         od.line([(pad + 26, pad + 32), (pad + 58, pad + 32)], fill=dash_color, width=3)
         od.text((pad + 70, pad + 21), eyebrow.strip().upper(), fill=ink_primary, font=font_top)
 
-    od.text((pad + 26, H - pad - 62), "K  A  N  N  I  V  I  A", fill=ink_primary, font=font_wm)
+    od.text((pad + 26, H - pad - 62), "V  E  R  A  V  I  A", fill=ink_primary, font=font_wm)
     od.text((pad + 26, H - pad - 33), "Independent travel & cultural journal", fill=ink_muted, font=font_sub)
 
     if watermark_path.exists():

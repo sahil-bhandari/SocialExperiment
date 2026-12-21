@@ -47,7 +47,7 @@ def main() -> int:
     ranked.sort(key=lambda x: (x[3], x[4], x[2]), reverse=True)
 
     lines = [
-        "# KANNIVIA Aggregate Audience Review", "",
+        "# VERAVIA Aggregate Audience Review", "",
         "This report uses aggregate country/topic rows only. It does not identify or profile individual viewers.",
         "A high rate from a small sample is not proof of a stable audience preference.", "",
         "| Country | Topic | Views | Saves + shares / views | Site clicks / views | Avg watch (s) |",

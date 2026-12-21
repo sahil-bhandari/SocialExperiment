@@ -1,8 +1,8 @@
 ---
 title: "First fieldnote: a reporting brief from Goa"
 slug: first-fieldnote-goa
-summary: "A planning record for KANNIVIA's first on-the-ground story."
-author: "KANNIVIA Editorial Desk"
+summary: "A planning record for VERAVIA's first on-the-ground story."
+author: "VERAVIA Editorial Desk"
 region: "Asia"
 country: "India"
 location: "Goa"

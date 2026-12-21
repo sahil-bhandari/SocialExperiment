@@ -1,6 +1,6 @@
-# KANNIVIA Publishing Operations
+# VERAVIA Publishing Operations
 
-A low-cost, GitHub-managed editorial workflow for KANNIVIA, an independent global travel and cultural journalism publication based in Goa, India.
+A low-cost, GitHub-managed editorial workflow for VERAVIA, an independent global travel and cultural journalism publication based in Goa, India.
 
 This starter provides:
 
@@ -24,18 +24,18 @@ It is designed to reduce repetitive work, not replace reporting, fact-checking o
 
 ## 1. Create the GitHub repository
 
-Create a **private** GitHub repository named `kannivia-publishing-ops` in your GitHub account. The ZIP folder is a starter; it has not been pushed to your GitHub account.
+Create a **private** GitHub repository named `veravia-publishing-ops` in your GitHub account. The ZIP folder is a starter; it has not been pushed to your GitHub account.
 
 ```bash
 git init
 git add .
-git commit -m "Initial KANNIVIA publishing operations"
+git commit -m "Initial VERAVIA publishing operations"
 git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/kannivia-publishing-ops.git
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/veravia-publishing-ops.git
 git push -u origin main
 ```
 
-For a private repository, GitHub Actions usage may draw on the included minutes/storage for your plan. Keep workflows light and review Actions usage in Settings > Billing. Standard hosted-runner usage for public repositories is free, but KANNIVIA's unpublished reporting notes should remain private. See [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
+For a private repository, GitHub Actions usage may draw on the included minutes/storage for your plan. Keep workflows light and review Actions usage in Settings > Billing. Standard hosted-runner usage for public repositories is free, but VERAVIA's unpublished reporting notes should remain private. See [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
 
 ## 2. Local setup
 
@@ -59,14 +59,14 @@ Install [Ollama](https://ollama.com/) locally. A small quantised model reduces m
 
 ```bash
 ollama pull gemma3:1b
-export KANNIVIA_OLLAMA_MODEL=gemma3:1b
+export VERAVIA_OLLAMA_MODEL=gemma3:1b
 python scripts/ai_review.py content/stories/first-fieldnote.md --out reports/ai-review.json
 ```
 
 PowerShell:
 
 ```powershell
-$env:KANNIVIA_OLLAMA_MODEL="gemma3:1b"
+$env:VERAVIA_OLLAMA_MODEL="gemma3:1b"
 python scripts/ai_review.py content/stories/first-fieldnote.md --out reports/ai-review.json
 ```
 
@@ -145,4 +145,4 @@ Do not scrape individual users, buy follower data, infer sensitive traits or run
 
 ## 10. Brand status
 
-`KANNIVIA` is the selected working brand name inspired by Konkani `kanni` (काणी, story/tale) and `via` (way/route). It is a coined name, not a literal Konkani phrase. This repository does not certify trademark clearance, domain ownership or social-handle availability. Search exact, phonetic and similar marks and obtain appropriate advice before public launch.
+`VERAVIA` is the selected working brand name inspired by Konkani `kanni` (काणी, story/tale) and `via` (way/route). It is a coined name, not a literal Konkani phrase. This repository does not certify trademark clearance, domain ownership or social-handle availability. Search exact, phonetic and similar marks and obtain appropriate advice before public launch.

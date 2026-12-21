@@ -1,6 +1,6 @@
-# KANNIVIA Copyright & Asset Register
+# VERAVIA Copyright & Asset Register
 
-`asset-register.csv` tracks every media asset (image, graphic, vector, font, music, illustration, video) used across KANNIVIA stories, the website, Instagram, and YouTube.
+`asset-register.csv` tracks every media asset (image, graphic, vector, font, music, illustration, video) used across VERAVIA stories, the website, Instagram, and YouTube.
 
 ## Required columns
 

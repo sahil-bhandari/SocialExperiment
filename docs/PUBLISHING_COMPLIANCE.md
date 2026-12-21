@@ -1,4 +1,4 @@
-# KANNIVIA — Copyright, Editorial Compliance & Reach Operations
+# VERAVIA — Copyright, Editorial Compliance & Reach Operations
 
 ## 1. Publishing Safeguards & Status Lifecycle
 
@@ -20,7 +20,7 @@ Every story progresses through explicit human-controlled stages:
 
 - Focus strictly on **architecture, landscapes, streets, terrain, light, seasons, and spatial history**.
 - Do not publish personality profiles or imitate existing travel brand slogans.
-- Do not use `®` with KANNIVIA prior to trademark registration.
+- Do not use `®` with VERAVIA prior to trademark registration.
 - AI-generated or AI-assisted content requires `human_editor_reviewed_on` (`YYYY-MM-DD`) before approval.
 
 ## 4. Instagram Reach Optimisation

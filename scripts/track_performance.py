@@ -95,7 +95,7 @@ def _aggregate_by(rows: list[dict[str, str]], key_field: str) -> list[dict[str, 
 
 def generate_report(rows: list[dict[str, str]]) -> str:
     lines = [
-        "# KANNIVIA Weekly Performance Report",
+        "# VERAVIA Weekly Performance Report",
         "",
         "Uses actual recorded platform Insights rows only. Missing metrics are never invented.",
         "",

@@ -6,7 +6,7 @@ interface Props {
 
 const {
   title,
-  description = 'KANNIVIA is an independent English-language travel and cultural journal documenting architecture, landscapes, streets, terrain, light, seasons, and spatial history.',
+  description = 'VERAVIA is an independent English-language travel and cultural journal documenting architecture, landscapes, streets, terrain, light, seasons, and spatial history.',
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -17,7 +17,7 @@ const nav = [
   { href: '/newsletter', label: 'Dispatch' },
   { href: '/contact', label: 'Contact' },
 ];
-const fullTitle = `${title} | KANNIVIA`;
+const fullTitle = `${title} | VERAVIA`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -31,7 +31,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:site_name" content="KANNIVIA" />
+    <meta property="og:site_name" content="VERAVIA" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
@@ -46,7 +46,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand" aria-current={pathname === '/' ? 'page' : undefined}>
-          <span class="wordmark">KANNIVIA</span>
+          <span class="wordmark">VERAVIA</span>
           <span class="descriptor">Independent travel &amp; cultural journal</span>
         </a>
         <nav aria-label="Primary">
@@ -73,18 +73,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <p class="footer-brand">KANNIVIA</p>
+          <p class="footer-brand">VERAVIA</p>
           <p class="footer-note">Places, observed more closely.</p>
           <p class="footer-meta">
-            Independent travel and cultural journal. © 2026 KANNIVIA. Original text &amp; graphics unless otherwise credited.
+            Independent travel and cultural journal. © 2026 VERAVIA. Original text &amp; graphics unless otherwise credited.
           </p>
         </div>
         <div class="footer-links">
           <a href="/editorial-charter">Editorial Charter</a>
           <a href="/contact">Corrections &amp; Contact</a>
           <a href="/newsletter">Newsletter</a>
-          <a href="https://www.instagram.com/kannivia/" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.youtube.com/@kannivia" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.instagram.com/veravia/" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.youtube.com/@veravia" rel="noopener noreferrer">YouTube</a>
         </div>
       </div>
     </footer>

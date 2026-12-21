@@ -2,7 +2,7 @@
 title: "The neighbourhood beyond the landmark: how local routines shape a visitor's experience"
 slug: japan-neighbourhood-routines
 summary: "Story 3 brief: a research-desk or contributor piece examining everyday neighbourhood routines alongside visitor etiquette in Japan."
-author: "KANNIVIA Editorial Desk"
+author: "VERAVIA Editorial Desk"
 region: "East Asia"
 country: "Japan"
 location: "TBD"

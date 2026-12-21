@@ -48,7 +48,7 @@ def main() -> int:
             "source_file": str(path),
         })
 
-    payload = {"brand": "KANNIVIA", "human_approval_required": True, "posts": packages}
+    payload = {"brand": "VERAVIA", "human_approval_required": True, "posts": packages}
     (out_dir / "social-pack.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     for item in packages:
         safe = "".join(ch if ch.isalnum() or ch in "-_" else "-" for ch in item["slug"])

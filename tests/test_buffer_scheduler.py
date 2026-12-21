@@ -11,10 +11,10 @@ from scripts.buffer_api import gql_string, BufferAPIError
 
 def test_pick_assets_allows_up_to_four_media_files():
     two = pick_assets({
-        "slug": "arrival-kannivia",
+        "slug": "arrival-veravia",
         "media_files": [
-            "assets/posts/arrival-kannivia.png",
-            "assets/posts/arrival-kannivia-02-about.png",
+            "assets/posts/arrival-veravia.png",
+            "assets/posts/arrival-veravia-02-about.png",
         ],
     })
     assert len(two) == 2
@@ -22,7 +22,7 @@ def test_pick_assets_allows_up_to_four_media_files():
 
     four = pick_assets({
         "slug": "four-slides",
-        "media_files": ["assets/posts/arrival-kannivia.png"] * MAX_MEDIA_FILES,
+        "media_files": ["assets/posts/arrival-veravia.png"] * MAX_MEDIA_FILES,
     })
     assert len(four) == 4
 
@@ -31,7 +31,7 @@ def test_pick_assets_rejects_more_than_four_media_files():
     try:
         pick_assets({
             "slug": "too-many",
-            "media_files": ["assets/posts/arrival-kannivia.png"] * (MAX_MEDIA_FILES + 1),
+            "media_files": ["assets/posts/arrival-veravia.png"] * (MAX_MEDIA_FILES + 1),
         })
     except BufferAPIError as exc:
         assert "maximum supported per post is 4" in str(exc)

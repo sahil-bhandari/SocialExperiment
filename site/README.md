@@ -1,6 +1,6 @@
-# KANNIVIA Website (`site/`)
+# VERAVIA Website (`site/`)
 
-Static Astro + TypeScript website for KANNIVIA, hosted in the same repository under `site/`.
+Static Astro + TypeScript website for VERAVIA, hosted in the same repository under `site/`.
 
 ## Local Development
 

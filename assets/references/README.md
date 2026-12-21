@@ -1,6 +1,6 @@
 # Reference Images (Mood & Direction Only)
 
-Drop reference images here (or share them directly in chat) to guide composition, palette, light, framing, or typography for upcoming KANNIVIA graphics and posts.
+Drop reference images here (or share them directly in chat) to guide composition, palette, light, framing, or typography for upcoming VERAVIA graphics and posts.
 
 ## Important rights rule
 

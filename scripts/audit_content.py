@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic copyright, editorial, rights, and pre-publication checks for KANNIVIA.
+"""Deterministic copyright, editorial, rights, and pre-publication checks for VERAVIA.
 
 Zero similarity matches in this tool do NOT constitute legal copyright clearance.
 Human editorial and rights review is mandatory before any file can be approved.
@@ -246,8 +246,8 @@ def check_editorial_and_originality(path: Path, meta: dict[str, Any], body: str,
     for slogan in PROHIBITED_SLOGANS:
         if slogan in low:
             errors.append(issue("ERROR", path, f"potential third-party/trademark slogan detected: '{slogan}'"))
-    if "kannivia®" in low or "kannivia ®" in low:
-        errors.append(issue("ERROR", path, "do not use ® with KANNIVIA until trademark registration is complete"))
+    if "veravia®" in low or "veravia ®" in low:
+        errors.append(issue("ERROR", path, "do not use ® with VERAVIA until trademark registration is complete"))
 
     # 3. Places-not-people editorial compliance
     for pat in PERSONALITY_PROFILE_PATTERNS:
@@ -308,7 +308,7 @@ def check_editorial_and_originality(path: Path, meta: dict[str, Any], body: str,
 
 
 def check_corpus_similarity(files: list[Path]) -> list[str]:
-    """Detect exact duplicated 7-word passages across KANNIVIA articles."""
+    """Detect exact duplicated 7-word passages across VERAVIA articles."""
     warnings: list[str] = []
     shingles: dict[Path, set[tuple[str, ...]]] = {}
     for path in files:
@@ -478,7 +478,7 @@ def main() -> int:
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
-        "# KANNIVIA Editorial & Copyright Audit",
+        "# VERAVIA Editorial & Copyright Audit",
         "",
         f"Files checked: {len(files)}",
         f"Errors: {len(all_errors)}",

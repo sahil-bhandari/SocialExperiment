@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instagram metadata and reach optimisation generator for KANNIVIA.
+"""Instagram metadata and reach optimisation generator for VERAVIA.
 
 Generates restrained, place-led editorial captions, <=5 relevant hashtags,
 location tags, descriptive alt text, format recommendations, and caption
@@ -21,7 +21,7 @@ def _clean_tag(raw: str) -> str:
 def build_hashtags(meta: dict[str, Any], limit: int = MAX_HASHTAGS) -> list[str]:
     cap = min(max(1, limit), MAX_HASHTAGS)
     candidates = [
-        "Kannivia",
+        "Veravia",
         str(meta.get("location", "")),
         str(meta.get("country", "")),
         "TravelJournal",
@@ -85,7 +85,7 @@ def build_alt_text(meta: dict[str, Any]) -> str:
     if existing:
         return existing
     loc = recommend_location_tag(meta)
-    title = str(meta.get("title", "KANNIVIA dispatch")).strip()
+    title = str(meta.get("title", "VERAVIA dispatch")).strip()
     return f"Place-focused editorial visual for '{title}'" + (f" in {loc}." if loc else ".")
 
 

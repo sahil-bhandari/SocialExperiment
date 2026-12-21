@@ -2,7 +2,7 @@
 title: "19 December: sites of Goa Liberation Day"
 slug: goa-liberation-day-fieldnote
 summary: "A place-led fieldnote examining how Azad Maidan, Lohia Maidan, and Goa's coastal headlands hold the spatial history of 19 December 1961."
-author: "KANNIVIA Editorial Desk"
+author: "VERAVIA Editorial Desk"
 region: "South Asia"
 country: "India"
 location: "Goa"
@@ -22,7 +22,7 @@ publish_channels:
   - "instagram"
 media_files:
   - "assets/posts/goa-liberation-day.jpg"
-alt_text: "Museum-style watercolor illustration on warm linen paper inside a forest-green hairline frame: a silhouette map of Goa filled with coastal stone forts, heritage arches, tiled rooftops, coconut palms, and calm sea ripples, intersected behind by a muted terracotta-saffron, cream, and forest-green watercolor ribbon. Top label reads 'GOA, INDIA · 19 DECEMBER'; bottom shows the KANNIVIA wordmark and monogram watermark. No people, flags, or logos."
+alt_text: "Museum-style watercolor illustration on warm linen paper inside a forest-green hairline frame: a silhouette map of Goa filled with coastal stone forts, heritage arches, tiled rooftops, coconut palms, and calm sea ripples, intersected behind by a muted terracotta-saffron, cream, and forest-green watercolor ribbon. Top label reads 'GOA, INDIA · 19 DECEMBER'; bottom shows the VERAVIA wordmark and monogram watermark. No people, flags, or logos."
 ---
 
 Every 19 December, Goa marks the end of more than 450 years of Portuguese colonial administration—concluded on 18–19 December 1961 during Operation Vijay across Goa, Daman, and Diu.

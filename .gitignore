@@ -1,15 +1,39 @@
+# Python
 .venv/
 __pycache__/
 .pytest_cache/
+*.py[cod]
+
+# Node / Vite / Astro (covers site/, admin/, and any future app)
+node_modules/
+dist/
+.astro/
+.vite/
+.vite-temp/
+
+# Secrets & local environment
 .env
 .env.*
 !.env.example
+*.local
+
+# Generated reports & logs
 reports/*
 !reports/.gitkeep
+*.log
+
+# Reference images (mood/direction only; never commit unlicensed media)
+assets/references/*
+!assets/references/README.md
+
+# Large raw media & design source files
 *.mp4
 *.mov
 *.wav
 *.psd
 *.blend
+
+# OS / Editor
 .DS_Store
 Thumbs.db
+desktop.ini

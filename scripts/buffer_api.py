@@ -111,13 +111,15 @@ def create_post(
     service: str | None = None,
     instagram_type: str = "post",
     mode: str = "addToQueue",
+    due_at: str | None = None,
     token: str | None = None,
 ) -> dict[str, Any]:
-    """Queue or share a post with 0..4 assets ({'kind': 'image'|'video'|'document', 'id': '...'})."""
+    """Queue or schedule a post with 0..4 assets ({'kind': 'image'|'video'|'document', 'id': '...'})."""
     if scheduling_type not in {"automatic", "notification"}:
         raise BufferAPIError(f"Unsupported scheduling type: {scheduling_type}")
-    if mode not in {"addToQueue", "shareNow"}:
+    if mode not in {"addToQueue", "shareNow", "customScheduled"}:
         raise BufferAPIError(f"Unsupported Buffer post mode: {mode}")
+    due_arg = f", dueAt: {gql_string(due_at)}" if (due_at and mode == "customScheduled") else ""
     items: list[dict[str, str]] = list(assets) if assets is not None else ([asset] if asset else [])
     if len(items) > MAX_ASSETS_PER_POST:
         raise BufferAPIError(f"Too many assets ({len(items)}); maximum supported is {MAX_ASSETS_PER_POST}.")
@@ -141,7 +143,7 @@ def create_post(
         text: {gql_string(text)},
         channelId: {gql_string(channel_id)},
         schedulingType: {scheduling_type},
-        mode: {mode}{assets_arg}{metadata_arg}
+        mode: {mode}{due_arg}{assets_arg}{metadata_arg}
       }}) {{
         ... on PostActionSuccess {{ post {{ id text dueAt assets {{ id mimeType }} }} }}
         ... on MutationError {{ message }}

@@ -15,6 +15,8 @@ Always follow these rules when drafting, editing, auditing, or preparing any VER
 - **Location only when place-specific:** Only include a city/country/region label when the post is specifically about that place; omit location labels on general journal announcements.
 - **Do not print "Places, not people":** Keep places-not-people as an internal editorial standard, not visible slogan text on graphics or posts.
 - **No volatile details on graphics or captions:** Do not print URLs/domains, prices, opening hours, schedules, or other details that may change in future inside graphics or evergreen captions (direct readers to the link in bio instead).
+- **Reel duration limit:** Keep every Instagram Reel / YouTube Short at **30 seconds or shorter** (`<= 30s`).
+- **No reused stock media across posts:** Check [`rights/asset-register.csv`](rights/asset-register.csv) and never reuse stock video clips or photos already used in an earlier post.
 
 ## Copyright, Licensing & Originality
 - Register **every** media asset (image, video, graphic, vector, font, music, illustration) in [`rights/asset-register.csv`](rights/asset-register.csv) with creator/rights holder, source URL, licence type, documentation, commercial/social permissions, attribution, and verification date.

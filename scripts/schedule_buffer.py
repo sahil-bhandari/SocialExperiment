@@ -95,6 +95,11 @@ def main() -> int:
     parser.add_argument("--ledger", default=str(LEDGER))
     parser.add_argument("--confirm", action="store_true", help="Actually upload media and add posts to Buffer queues")
     parser.add_argument("--force", action="store_true", help="Allow duplicate queue attempts; use carefully")
+    parser.add_argument(
+        "--notification",
+        action="store_true",
+        help="Send as Buffer mobile reminder notification (use when adding Instagram native audio in-app)",
+    )
     args = parser.parse_args()
 
     pack_path = Path(args.pack)
@@ -141,8 +146,10 @@ def main() -> int:
             if key in seen and not args.force:
                 print(f"SKIP duplicate: {slug} -> {service} ({channel['id']})")
                 continue
-            scheduling_type = "automatic"
+            scheduling_type = "notification" if args.notification else "automatic"
             if str(channel.get("service", "")).lower() == "instagram" and str(channel.get("type", "")).lower() == "profile":
+                scheduling_type = "notification"
+            if post.get("audio_mode") == "instagram_native":
                 scheduling_type = "notification"
             media_items = pick_assets(post)
             uploaded_assets: list[dict[str, str]] = []

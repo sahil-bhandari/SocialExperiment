@@ -58,6 +58,15 @@ export function BufferModal({ draft, settings, onClose, onMarkQueued }: BufferMo
           <strong>{draft.scheduleMode}</strong>
         </p>
 
+        {draft.audioMode === "instagram_native" && (
+          <div className="toast" style={{ margin: 0 }}>
+            <strong>Use Buffer Mobile Notification:</strong> Instagram in-app audio cannot be attached via API. Select{" "}
+            <em>Reminder / Notification</em> in Buffer, then add{" "}
+            <strong>{draft.instagramAudioTitle || "your saved track"}</strong>
+            {draft.instagramAudioStartSec > 0 ? ` at ${draft.instagramAudioStartSec}s` : ""} inside the Instagram app.
+          </div>
+        )}
+
         <div className="field">
           <label>Ready-to-Post Caption</label>
           <textarea readOnly rows={6} value={fullCaption} />

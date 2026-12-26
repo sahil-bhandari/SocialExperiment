@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --port 4180",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --port 4180"
+    "preview": "vite preview --port 4180",
+    "test": "node -e \"import('esbuild').then(async e => { await e.build({ entryPoints: ['tests/admin.test.ts'], bundle: true, platform: 'node', format: 'esm', outfile: 'node_modules/.cache/admin.test.mjs' }); })\" && node --test node_modules/.cache/admin.test.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

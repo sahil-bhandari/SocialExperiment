@@ -1,0 +1,47 @@
+---
+const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '';
+const hasFirebase = Boolean(
+  import.meta.env.PUBLIC_FIREBASE_API_KEY &&
+    import.meta.env.PUBLIC_FIREBASE_PROJECT_ID &&
+    import.meta.env.PUBLIC_FIREBASE_APP_ID
+);
+---
+
+{ga4Id && (
+  <>
+    <script
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
+    ></script>
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', ga4Id, {
+        anonymize_ip: true,
+        send_page_view: true,
+      });
+      window.veraviaTrack = function (name, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params || {});
+        }
+      };
+    </script>
+  </>
+)}
+
+{!ga4Id && (
+  <script is:inline>
+    window.veraviaTrack = window.veraviaTrack || function () {};
+  </script>
+)}
+
+{hasFirebase && (
+  <script>
+    import { initFirebaseAnalytics } from '../lib/firebase';
+    void initFirebaseAnalytics();
+  </script>
+)}

@@ -23,6 +23,17 @@ export function buildBufferQueueJson(draft: ContentDraft): string {
       platforms: draft.platforms,
       scheduleMode: draft.scheduleMode,
       scheduledFor: draft.scheduleMode === "custom" ? draft.scheduledFor : null,
+      schedulingType: draft.audioMode === "instagram_native" ? "notification" : "automatic",
+      audioMode: draft.audioMode,
+      instagramAudio:
+        draft.audioMode === "instagram_native"
+          ? {
+              title: draft.instagramAudioTitle || null,
+              url: draft.instagramAudioUrl || null,
+              startSec: draft.instagramAudioStartSec || 0,
+              commercialOk: draft.instagramAudioCommercialOk
+            }
+          : null,
       mediaName: draft.mediaName || null,
       exportedAt: new Date().toISOString()
     },

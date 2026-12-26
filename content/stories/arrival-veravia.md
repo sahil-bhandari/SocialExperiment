@@ -8,7 +8,7 @@ country: "Global"
 location: ""
 story_type: "manifesto"
 reporting_label: "RESEARCH DESK"
-status: "scheduled"
+status: "published"
 human_approved_by: "sahil-bhandari"
 human_editor_reviewed_on: "2026-12-20"
 source_urls:

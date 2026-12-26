@@ -105,10 +105,20 @@ def render_card(
     left = 110 * scale
     max_w = W - 2 * left
 
-    # Top wordmark
-    wordmark = "V  E  R  A  V  I  A"
-    draw.text((left, 112 * scale), wordmark, fill=LINEN, font=font_wordmark)
-    draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
+    # Top transparent rectangular VERAVIA logo lockup
+    logo_path = Path("assets/brand/veravia-logo-rect-transparent.png")
+    if logo_path.exists():
+        logo = Image.open(logo_path).convert("RGBA")
+        target_w = 430 * scale
+        target_h = int(logo.height * (target_w / logo.width))
+        logo = logo.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        img_rgba = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        img_rgba.alpha_composite(logo, (left, 102 * scale))
+        img.paste(img_rgba, (0, 0), img_rgba)
+    else:
+        wordmark = "V  E  R  A  V  I  A"
+        draw.text((left, 112 * scale), wordmark, fill=LINEN, font=font_wordmark)
+        draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
 
     # Bottom-weighted editorial block (calm magazine composition)
     y_eyebrow = int(H * 0.50)
@@ -171,8 +181,18 @@ def _draw_chrome(draw: ImageDraw.ImageDraw, W: int, H: int, scale: int, footer: 
     font_footer = _load_font("arial.ttf", 24 * scale)
 
     left = 110 * scale
-    draw.text((left, 112 * scale), "V  E  R  A  V  I  A", fill=LINEN, font=font_wordmark)
-    draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
+    logo_path = Path("assets/brand/veravia-logo-rect-transparent.png")
+    if logo_path.exists():
+        logo = Image.open(logo_path).convert("RGBA")
+        target_w = 430 * scale
+        target_h = int(logo.height * (target_w / logo.width))
+        logo = logo.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        img_rgba = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        img_rgba.alpha_composite(logo, (left, 102 * scale))
+        draw._image.paste(img_rgba, (0, 0), img_rgba)
+    else:
+        draw.text((left, 112 * scale), "V  E  R  A  V  I  A", fill=LINEN, font=font_wordmark)
+        draw.text((left, 160 * scale), "Independent travel & cultural journal", fill=MIST, font=font_descriptor)
 
     y_foot = H - 150 * scale
     draw.line([(left, y_foot - 28 * scale), (W - left, y_foot - 28 * scale)], fill=SAGE_RING, width=2)
@@ -219,8 +239,8 @@ def render_about_card(
 
     rows = items or [
         ("Environment & form", "Essays and visual notes grounded in architecture, landscapes, streets, terrain, light, and spatial history."),
-        ("Calm pacing", "Fewer dispatches, observed more closely — with transparent sources and clear editorial labels."),
-        ("Independent", "No sponsored praise, no crowded itineraries, and no borrowed slogans."),
+        ("Calm pacing", "Fewer stories, shared with patience, real detail, and lasting attention to place."),
+        ("Global perspective", "Original travel stories across borders. Thoughtfully gathered, visually calm, and free from noise."),
     ]
     text_x = left + 92 * scale
     text_w = right - text_x

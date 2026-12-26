@@ -2,28 +2,151 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Newsletter — VERAVIA Dispatch" description="Subscribe to VERAVIA Dispatch, a fortnightly digest and editor's note.">
+<BaseLayout title="Newsletter: VERAVIA Dispatch" description="Subscribe to VERAVIA Dispatch, a fortnightly digest of stories, fieldnotes, and curated links.">
   <section class="prose">
     <p class="eyebrow">VERAVIA Dispatch</p>
     <h1>Fortnightly newsletter</h1>
     <p class="lead">
-      Every two weeks: new stories, three curated links, one editor’s note, and a reader question —
-      no daily spam.
+      Every two weeks: new stories, three curated links, one editor’s note, and a reader question.
+      No daily spam.
     </p>
   </section>
 
   <section class="card card-narrow">
-    <span class="badge">Opening soon</span>
-    <h2 class="card-title">Signup goes live at launch</h2>
-    <p class="card-muted">
-      We are finalising our newsletter platform and domain verification before opening
-      subscriptions. In the meantime, follow dispatches on{' '}
-      <a href="https://www.instagram.com/veravia/" rel="noopener noreferrer">Instagram</a> and{' '}
-      <a href="https://www.youtube.com/@veravia" rel="noopener noreferrer">YouTube</a>.
-    </p>
-    <div class="link-row">
+    <h2 class="card-title" style="margin-top: 0;">Join the dispatch list</h2>
+    <form id="newsletter-form" class="v-form" novalidate>
+      <div style="position: absolute; left: -9999px;" aria-hidden="true">
+        <label for="nl-company">Company</label>
+        <input id="nl-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label for="nl-email" class="v-label">Email address</label>
+      <input
+        id="nl-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="v-input"
+      />
+
+      <label class="v-check">
+        <input id="nl-consent" type="checkbox" required />
+        <span>Yes, send me fortnightly notes from VERAVIA.</span>
+      </label>
+
+      <button id="nl-submit" type="submit" class="v-btn">Subscribe to Dispatch</button>
+      <p id="nl-status" class="v-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="link-row" style="margin-top: 1.25rem;">
       <a class="cta-link" href="/editorial-charter">Read our standards</a>
-      <a href="/stories">See upcoming coverage</a>
+      <a href="/stories">Explore stories</a>
     </div>
   </section>
+
+  <style>
+    .v-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .v-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .v-input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .v-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .v-btn {
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .v-status {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--forest);
+    }
+    .v-status.err {
+      color: #9f3e34;
+    }
+  </style>
+
+  <script>
+    import { submitNewsletterSignup, trackFirebaseEvent } from '../lib/firebase';
+
+    const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+    const emailInput = document.getElementById('nl-email') as HTMLInputElement | null;
+    const consentInput = document.getElementById('nl-consent') as HTMLInputElement | null;
+    const honeyInput = document.getElementById('nl-company') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('nl-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('nl-status') as HTMLParagraphElement | null;
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!emailInput || !consentInput || !submitBtn || !statusEl) return;
+      if (honeyInput?.value) return;
+
+      const email = emailInput.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        statusEl.className = 'v-status err';
+        return;
+      }
+      if (!consentInput.checked) {
+        statusEl.textContent = 'Please confirm consent before subscribing.';
+        statusEl.className = 'v-status err';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Saving your subscription...';
+      statusEl.className = 'v-status';
+
+      try {
+        await submitNewsletterSignup(email, 'newsletter_page');
+        if (typeof (window as unknown as { veraviaTrack?: (n: string, p?: Record<string, string>) => void }).veraviaTrack === 'function') {
+          (window as unknown as { veraviaTrack: (n: string, p?: Record<string, string>) => void }).veraviaTrack('newsletter_submit', { source: 'newsletter_page' });
+        }
+        void trackFirebaseEvent('newsletter_submit', { source: 'newsletter_page' });
+        statusEl.textContent = 'Thank you. You are on the VERAVIA Dispatch list.';
+        form.reset();
+      } catch (err) {
+        statusEl.textContent =
+          err instanceof Error ? err.message : 'Unable to save right now. Please try again later.';
+        statusEl.className = 'v-status err';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </BaseLayout>

@@ -11,10 +11,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       photographers, and factual corrections.
     </p>
 
-    <div class="notice">
-      <strong>Editorial contact setup pending:</strong> Once the VERAVIA domain and editorial inbox
-      are finalised, the direct email address will be published here.
-    </div>
+    <section class="card card-narrow" style="margin: 1.5rem 0;">
+      <h2 class="card-title" style="margin-top: 0;">Send a note</h2>
+      <form id="contact-form" class="v-form" novalidate>
+        <div style="position: absolute; left: -9999px;" aria-hidden="true">
+          <label for="ct-website">Website</label>
+          <input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label for="ct-type" class="v-label">Inquiry Type</label>
+        <select id="ct-type" class="v-input">
+          <option value="correction">Factual Correction</option>
+          <option value="pitch">Contributor Pitch</option>
+          <option value="rights">Rights / Attribution Request</option>
+          <option value="general">General Note</option>
+        </select>
+
+        <label for="ct-name" class="v-label">Name</label>
+        <input id="ct-name" type="text" required maxlength="120" class="v-input" placeholder="Your name" />
+
+        <label for="ct-email" class="v-label">Email</label>
+        <input id="ct-email" type="email" required maxlength="160" class="v-input" placeholder="you@example.com" />
+
+        <label for="ct-ref" class="v-label">Story URL or Source (optional)</label>
+        <input id="ct-ref" type="url" maxlength="400" class="v-input" placeholder="https://..." />
+
+        <label for="ct-msg" class="v-label">Message</label>
+        <textarea id="ct-msg" required minlength="10" maxlength="3000" rows="4" class="v-input" placeholder="Share details, location context, or a correction..."></textarea>
+
+        <button id="ct-submit" type="submit" class="v-btn">Send Message</button>
+        <p id="ct-status" class="v-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
 
     <h2>Corrections policy</h2>
     <p>
@@ -26,8 +54,112 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>Contributor pitches</h2>
     <p>
       We collaborate with writers, photographers, and researchers on place-led dispatches. Pitch a
-      specific question about architecture, terrain, streets, or spatial history — along with how
+      specific question about architecture, terrain, streets, or spatial history, along with how
       you will document and verify it.
     </p>
   </article>
+
+  <style>
+    .v-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .v-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .v-input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .v-btn {
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .v-status {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--forest);
+    }
+    .v-status.err {
+      color: #9f3e34;
+    }
+  </style>
+
+  <script>
+    import { submitContactMessage, trackFirebaseEvent } from '../lib/firebase';
+
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const typeInput = document.getElementById('ct-type') as HTMLSelectElement | null;
+    const nameInput = document.getElementById('ct-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('ct-email') as HTMLInputElement | null;
+    const refInput = document.getElementById('ct-ref') as HTMLInputElement | null;
+    const msgInput = document.getElementById('ct-msg') as HTMLTextAreaElement | null;
+    const honeyInput = document.getElementById('ct-website') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('ct-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('ct-status') as HTMLParagraphElement | null;
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!typeInput || !nameInput || !emailInput || !msgInput || !submitBtn || !statusEl) return;
+      if (honeyInput?.value) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || message.length < 10) {
+        statusEl.textContent = 'Please provide your name, a valid email, and a message (10+ characters).';
+        statusEl.className = 'v-status err';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Sending note...';
+      statusEl.className = 'v-status';
+
+      try {
+        await submitContactMessage({
+          name,
+          email,
+          inquiryType: typeInput.value as 'correction' | 'pitch' | 'rights' | 'general',
+          message,
+          referenceUrl: refInput?.value ?? '',
+        });
+        if (typeof (window as unknown as { veraviaTrack?: (n: string, p?: Record<string, string>) => void }).veraviaTrack === 'function') {
+          (window as unknown as { veraviaTrack: (n: string, p?: Record<string, string>) => void }).veraviaTrack('contact_submit', { inquiry_type: typeInput.value });
+        }
+        void trackFirebaseEvent('contact_submit', { inquiry_type: typeInput.value });
+        statusEl.textContent = 'Received. Thank you for writing to VERAVIA.';
+        form.reset();
+      } catch (err) {
+        statusEl.textContent =
+          err instanceof Error ? err.message : 'Unable to send right now. Please try again later.';
+        statusEl.className = 'v-status err';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </BaseLayout>

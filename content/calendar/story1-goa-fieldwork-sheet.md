@@ -1,61 +1,44 @@
-# Story 1 — Goa Everyday Market Fieldwork Sheet
+# Story 1: Goa Everyday Market Fieldwork Sheet
 
-Working brief: [goa-everyday-market.md](../stories/goa-everyday-market.md) · Reporting label: **`ON THE GROUND`**
+Working brief: [goa-everyday-market.md](../stories/goa-everyday-market.md) · Editorial label: **`ON THE GROUND`**
 
-> **Privacy rule:** Keep personal contact details, signed consent forms, and raw media **outside** public Git (private folder only). Record only anonymised status/notes here.
+> **Editorial & privacy rule:** Focus strictly on architecture, street layout, light, materials, seasonal produce, and spatial rhythm (no personality profiles or interviews; avoid identifiable faces without explicit written consent). Do not print volatile details such as prices, opening hours, or URLs inside evergreen graphics or captions.
 
 ## 1. Visit Log
 
 - **Market name & town:** *(TBD after selection)*
-- **Visit date & time window:** *(YYYY-MM-DD, HH:MM–HH:MM IST)*
-- **Official market days / hours verified from:** *(municipality notice / signboard / official source)*
-- **Weather / seasonal context:** *(e.g. peak winter / harvest / monsoon)*
+- **Visit date & time window:** *(YYYY-MM-DD, HH:MM to HH:MM IST)*
+- **Official market days / hours verified from (for internal fact-check only):** *(municipality notice / signboard / official source)*
+- **Weather / seasonal context:** *(e.g., peak winter, harvest, or monsoon)*
 
-## 2. Five Observations (Separate Fact from Interpretation)
+## 2. Five Spatial Observations (Separate Fact from Interpretation)
 
-1. Opening routine / arrival time:
-2. Seasonal produce / goods dominating stalls:
-3. Buyers vs. sellers (locals, regulars, visitors):
-4. Layout / surrounding street details:
-5. One unexpected everyday detail worth verifying:
+1. Morning light and arrival rhythm along the approaches:
+2. Seasonal produce, textures, and regional goods dominating stalls:
+3. Layout, drainage, shade structures, and canopy geometry:
+4. Surrounding street edges, signage typography, and adjacent architecture:
+5. One quiet spatial detail worth verifying from primary records:
 
-## 3. Interview Targets (Informed Consent Mandatory)
+## 3. Facts to Verify Before Publishing (Internal Ledger)
 
-| Role | Consent Recorded? (Private Folder) | Key Quote / Fact Checked | Date |
-|---|---|---|---|
-| Vendor 1 (produce / local staple) | [ ] Yes | | |
-| Vendor 2 (prepared food / craft / spice) | [ ] Yes | | |
-| Regular shopper or local resident | [ ] Yes | | |
+- [ ] Town, neighbourhood, and historical market context (cite primary municipal/archive source)
+- [ ] Seasonal calendar details (what grows/arrives in this month)
+- [ ] Any municipal or heritage rule affecting filming or photography
 
-### Suggested Interview Questions
+## 4. Media Rights & Shot List (No Identifiable Faces Without Consent)
 
-1. How long have you worked/shopped at this market, and how has it changed over the last 5–10 years?
-2. Which items here are strictly seasonal or sourced locally right now?
-3. What do most visitors miss or misunderstand about how this market works?
-4. When is the busiest hour vs. the quietest hour, and what drives that rhythm?
-5. Is there one detail about this market you think deserves to be documented properly?
+- [ ] Wide establishing frame of the street and market entrance in early light
+- [ ] Architectural details: tiled roofs, beams, tarpaulin shade, stone paving
+- [ ] Seasonal produce, spices, baskets, and colour/texture close-ups (6 to 8 stills for `4:5` carousel)
+- [ ] Natural ambient audio clips (10 to 20s each: morning ambience, wind, distant bells)
+- [ ] 3 to 5 steady vertical smartphone clips (`9:16`, 5 to 10s each) for a `<= 30s` Reel / Short
+- [ ] Log every final clip and still inside `rights/asset-register.csv` (never reuse across posts)
 
-## 4. Time-Sensitive Facts to Verify Before Publishing
-
-- [ ] Market days & opening hours
-- [ ] Entry/parking/bus access notes
-- [ ] Typical price ranges (in `INR` with date checked)
-- [ ] Any municipal or community rule affecting filming/photography
-
-## 5. Media Rights & Shot List (No Identifiable Faces Without Permission)
-
-- [ ] Wide establishing shot of the street / market entrance
-- [ ] Hands preparing/weighing goods (no face if no consent)
-- [ ] Seasonal produce / colour / texture close-ups (6–8 stills for carousel)
-- [ ] Natural ambient audio clips (10–20s each)
-- [ ] 3–5 vertical smartphone clips (9:16, steady, 5–10s each) for Reel / Short
-- [ ] Rights & consent status logged in private folder
-
-## 6. Post-Visit Workflow
+## 5. Post-Visit Workflow
 
 1. Back up raw footage in **two locations**.
-2. Draft the 900–1,200 word feature in `content/stories/goa-everyday-market.md` (`status: draft`).
-3. Run `python scripts/audit_content.py --content content/stories`.
-4. Optional: run `python scripts/ai_review.py content/stories/goa-everyday-market.md` (local Ollama).
-5. Fact-check every date, price, quote, and name manually.
-6. Flip `status: approved` only after human review, then run `build_social_pack.py` and `schedule_buffer.py` (dry run first!).
+2. Draft the feature in `content/stories/goa-everyday-market.md` (`status: "draft"`).
+3. Run `.venv\Scripts\python.exe scripts/audit_content.py` and confirm `0` errors.
+4. Optional: build `4:5` carousel cards in **Admin Console → Design Studio** and render the `<= 30s` Reel in **Video Studio**.
+5. Fact-check every date, place name, and historical note manually.
+6. Set `status: "approved"` only after explicit human review (`human_approved_by`), then queue via Buffer.

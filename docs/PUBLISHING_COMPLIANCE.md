@@ -44,3 +44,12 @@ Metadata supports clarity and discoverability; reach and engagement are never gu
   ```powershell
   .venv\Scripts\python.exe scripts\track_performance.py data\post-performance.csv --out reports\weekly-performance.md
   ```
+
+
+## Preliminary Trademark Check Log
+
+> Note: Public web checks are preliminary only and do **not** constitute formal legal clearance. Do not use `®` with `VERAVIA` prior to official trademark registration.
+
+| Date | Mark | Scope Checked | Summary | Next Required Step |
+| --- | --- | --- | --- | --- |
+| `2026-12-26` | `VERAVIA` | Global web / public summaries (IP India & WIPO) | Major registration found for **Elanco Animal Health GmbH** under **Nice Class 5** (veterinary/pharma); minor unrelated lifestyle/cosmetic filings (e.g. Canada). No prominent match identified specifically for travel journals/magazines (**Class 16** print/journals or **Class 41** online publishing/media). | Run direct wordmark + phonetic searches under **Classes 16 & 41** on [IP India Public Search](https://ipindia.gov.in/) and [WIPO Global Brand Database](https://branddb.wipo.int/) and consult a trademark attorney before filing. |

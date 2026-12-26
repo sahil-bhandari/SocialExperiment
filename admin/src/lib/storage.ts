@@ -94,22 +94,22 @@ export function createDefaultAccounts(): AccountSnapshot[] {
   return [
     {
       platform: "instagram",
-      handle: "@kannivia",
+      handle: "@veravia.ink",
       displayName: "VERAVIA",
       followers: null,
       following: null,
       postsCount: null,
-      notes: "Exact @veravia unavailable on 2026-12-21. Update handle & bio link when finalized.",
+      notes: "Official handle @veravia.ink. Refresh Buffer channel after changing IG username.",
       updatedAt: now
     },
     {
       platform: "youtube",
-      handle: "KANNIVIA",
+      handle: "@veravia-ink",
       displayName: "VERAVIA",
       followers: null,
       following: null,
       postsCount: null,
-      notes: "Pending YouTube channel rename window. Switch Short category to Travel & Events.",
+      notes: "Official handle @veravia-ink. Switch Short category to Travel & Events.",
       updatedAt: now
     }
   ];

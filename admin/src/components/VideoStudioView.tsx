@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchAvailableMedia, renderReelMp4 } from "../lib/repoSync";
+import { fetchAvailableMedia, fetchRegisteredAssets, renderReelMp4 } from "../lib/repoSync";
 import type { ContentDraft } from "../types";
 
 interface VideoStudioViewProps {
@@ -39,6 +39,7 @@ export function VideoStudioView({
 }: VideoStudioViewProps) {
   const [videos, setVideos] = useState<string[]>([]);
   const [audios, setAudios] = useState<string[]>([]);
+  const [registeredAssets, setRegisteredAssets] = useState<string[]>([]);
   const [slug, setSlug] = useState(
     activeDraft?.id ? `${activeDraft.id}-render` : "veravia-reel-edit"
   );
@@ -73,7 +74,23 @@ export function VideoStudioView({
         );
       }
     });
+    void fetchRegisteredAssets().then(setRegisteredAssets);
   }, [bridgeAvailable]);
+
+  const reusedWarnings = useMemo(() => {
+    if (registeredAssets.length === 0) return [];
+    const regLower = new Set(registeredAssets.map((a) => a.toLowerCase()));
+    const hits: string[] = [];
+    for (const c of clips) {
+      if (!c.path) continue;
+      const base = c.path.split("/").pop()?.toLowerCase() ?? "";
+      const idHit = registeredAssets.some((a) => base && a.toLowerCase().includes(base));
+      if (regLower.has(base) || idHit) {
+        hits.push(c.path);
+      }
+    }
+    return Array.from(new Set(hits));
+  }, [clips, registeredAssets]);
 
   const totalDuration = useMemo(
     () => clips.reduce((sum, c) => sum + (Number.isFinite(c.durationSec) ? c.durationSec : 0), 0),
@@ -196,6 +213,13 @@ export function VideoStudioView({
       {status && (
         <div className={`toast ${status.ok ? "" : "error"}`} role="status" style={{ marginBottom: 14 }}>
           {status.text}
+        </div>
+      )}
+
+      {reusedWarnings.length > 0 && (
+        <div className="toast error" role="alert" style={{ marginBottom: 14 }}>
+          <strong>Asset-reuse guardrail:</strong> {reusedWarnings.join(", ")} already appears in{" "}
+          <code>rights/asset-register.csv</code>. Remember VERAVIA never reuses stock clips across posts.
         </div>
       )}
 

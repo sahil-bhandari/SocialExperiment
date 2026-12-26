@@ -8,14 +8,15 @@ country: "Global"
 location: ""
 story_type: "manifesto"
 reporting_label: "RESEARCH DESK"
-status: "approved"
+status: "published"
 source_urls:
   - "https://veravia.vercel.app/about"
   - "https://veravia.vercel.app"
 fact_checked_on: "2026-12-20"
 media_rights: "original"
 disclosure: "none"
-alt_text: "Two-slide Warm Alabaster VERAVIA editorial carousel with muted sage hairline frame, contour rings, and brushed terracotta route arc. Slide 1 reads 'Places, observed more closely.' Slide 2 is a numbered index (01–03) outlining what the journal publishes: environment and form, calm pacing, and independent editorial standards."
+alt_text: "Two-slide Warm Alabaster VERAVIA editorial carousel with muted sage hairline frame, contour rings, and brushed terracotta route arc. Slide 1 reads 'Places, observed more closely.' Slide 2 is a numbered index (01\u201303) outlining what the journal publishes: environment and form, calm pacing, and independent editorial standards."
+image: "/media/arrival-veravia.png"
 ---
 
 Every place holds a quieter record than the one seen in passing.
@@ -33,3 +34,5 @@ When you step back from hurried itineraries and remove the performance of travel
 - **Independent reporting:** Every feature notes whether it was produced from the desk or on the ground, with transparent sources and no hidden sponsorships.
 
 From here we will move region by region, landscape by landscape—paying attention to the quiet details that make each place unmistakably itself.
+
+Read the full journal and editorial standards via the link in bio.

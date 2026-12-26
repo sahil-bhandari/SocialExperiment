@@ -1,12 +1,20 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { fetchBufferLedger, type BufferLedgerEntry } from "../lib/repoSync";
 import type { ContentDraft } from "../types";
 
 interface ScheduleViewProps {
   drafts: ContentDraft[];
+  bridgeAvailable: boolean;
   onOpenDraft: (id: string) => void;
 }
 
-export function ScheduleView({ drafts, onOpenDraft }: ScheduleViewProps) {
+export function ScheduleView({ drafts, bridgeAvailable, onOpenDraft }: ScheduleViewProps) {
+  const [ledger, setLedger] = useState<BufferLedgerEntry[]>([]);
+
+  useEffect(() => {
+    if (!bridgeAvailable) return;
+    void fetchBufferLedger().then(setLedger);
+  }, [bridgeAvailable]);
   const scheduled = useMemo(
     () =>
       drafts
@@ -130,6 +138,39 @@ export function ScheduleView({ drafts, onOpenDraft }: ScheduleViewProps) {
           </div>
         )}
       </section>
+
+      {bridgeAvailable && ledger.length > 0 && (
+        <section className="panel-card" style={{ marginTop: 18 }}>
+          <div className="meta-line">
+            <h2>Live Buffer Ledger ({ledger.length})</h2>
+            <span className="helper-text">Synced from data/buffer-scheduled.jsonl</span>
+          </div>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Slug</th>
+                  <th>Channel</th>
+                  <th>Buffer Post ID</th>
+                  <th>Due At (UTC)</th>
+                  <th>Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ledger.slice().reverse().map((row, i) => (
+                  <tr key={`${row.slug}-${i}`}>
+                    <td><strong>{row.slug}</strong></td>
+                    <td><span className="kind-badge">{(row.service || "instagram").toUpperCase()}</span></td>
+                    <td><code>{row.buffer_post_id || row.post_id || "—"}</code></td>
+                    <td>{row.due_at || "—"}</td>
+                    <td>{row.mode || row.instagram_type || "queue"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

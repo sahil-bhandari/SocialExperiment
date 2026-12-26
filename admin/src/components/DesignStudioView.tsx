@@ -305,11 +305,28 @@ function drawSlideToCanvas(
   }
 }
 
+const DS_STORAGE_KEY = "veravia_design_studio_v1";
+
 export function DesignStudioView({ activeDraft, onAttachExport }: DesignStudioViewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [formatId, setFormatId] = useState("portrait");
+  const [formatId, setFormatId] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DS_STORAGE_KEY) || "null") as { formatId?: string } | null;
+      return saved?.formatId || "portrait";
+    } catch {
+      return "portrait";
+    }
+  });
   const [templateId, setTemplateId] = useState<TemplateId>("editorial-card");
-  const [slides, setSlides] = useState<SlideState[]>(() => [makeInitialSlide(activeDraft)]);
+  const [slides, setSlides] = useState<SlideState[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DS_STORAGE_KEY) || "null") as { slides?: SlideState[] } | null;
+      if (Array.isArray(saved?.slides) && saved.slides.length > 0) return saved.slides;
+    } catch {
+      // ignore invalid cache
+    }
+    return [makeInitialSlide(activeDraft)];
+  });
   const [activeIdx, setActiveIdx] = useState(0);
   const [bgImgs, setBgImgs] = useState<Record<string, HTMLImageElement>>({});
   const [watermarkImg, setWatermarkImg] = useState<HTMLImageElement | null>(null);
@@ -330,6 +347,14 @@ export function DesignStudioView({ activeDraft, onAttachExport }: DesignStudioVi
     if (!canvas || !slide) return;
     drawSlideToCanvas(canvas, slide, fmt, activeBg, watermarkImg);
   }, [slide, fmt, activeBg, watermarkImg]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DS_STORAGE_KEY, JSON.stringify({ formatId, slides }));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [formatId, slides]);
 
   function patchSlide(partial: Partial<SlideState>) {
     setSlides((prev) =>

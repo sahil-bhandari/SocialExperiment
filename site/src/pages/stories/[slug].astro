@@ -17,7 +17,11 @@ const { story } = Astro.props;
 const { Content } = await render(story);
 ---
 
-<BaseLayout title={story.data.title} description={story.data.summary}>
+<BaseLayout
+  title={story.data.title}
+  description={story.data.summary}
+  image={story.data.image}
+>
   <article class="prose">
     <p><a href="/stories">&larr; Back to Stories</a></p>
     <p class="eyebrow">
@@ -26,6 +30,15 @@ const { Content } = await render(story);
     <span class="badge">{story.data.reporting_label}</span>
     <h1>{story.data.title}</h1>
     <p class="lead">{story.data.summary}</p>
+    {story.data.image && (
+      <figure style="margin: 1.5rem 0;">
+        <img
+          src={story.data.image}
+          alt={story.data.alt_text || story.data.title}
+          style="width: 100%; max-width: 560px; height: auto; border-radius: 6px; border: 1px solid var(--border); display: block;"
+        />
+      </figure>
+    )}
     <p class="card-muted">
       By {story.data.author}
       {story.data.fact_checked_on ? ` · Fact-checked on ${story.data.fact_checked_on}` : ''}
@@ -54,4 +67,10 @@ const { Content } = await render(story);
       </div>
     )}
   </article>
+
+  <script is:inline define:vars={{ slug: story.data.slug, storyType: story.data.story_type }}>
+    if (typeof window.veraviaTrack === 'function') {
+      window.veraviaTrack('story_read', { story_slug: slug, story_type: storyType });
+    }
+  </script>
 </BaseLayout>

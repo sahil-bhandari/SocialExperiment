@@ -4,12 +4,15 @@ import Analytics from '../components/Analytics.astro';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title,
   description = 'VERAVIA is an independent English-language travel and cultural journal documenting architecture, landscapes, streets, terrain, light, seasons, and spatial history.',
+  image,
 } = Astro.props;
+const ogImageURL = image ? new URL(image, Astro.site) : null;
 
 const pathname = Astro.url.pathname;
 const nav = [
@@ -38,9 +41,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    <meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
     <Analytics />
   </head>
   <body>

@@ -10,6 +10,8 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const STORIES_DIR = path.join(REPO_ROOT, "content", "stories");
 const METRICS_CSV = path.join(REPO_ROOT, "data", "post-performance.csv");
 const ASSET_CSV = path.join(REPO_ROOT, "rights", "asset-register.csv");
+const LEDGER_JSONL = path.join(REPO_ROOT, "data", "buffer-scheduled.jsonl");
+const AUDIT_SCRIPT = path.join(REPO_ROOT, "scripts", "audit_content.py");
 const ASSETS_DIR = path.join(REPO_ROOT, "assets");
 const RENDER_SCRIPT = path.join(REPO_ROOT, "scripts", "render_reel.py");
 const VENV_PYTHON = path.join(REPO_ROOT, ".venv", "Scripts", "python.exe");
@@ -226,6 +228,58 @@ function veraviaLocalBridge(): Plugin {
               .filter(Boolean);
             const assets = lines.slice(1).map((l) => l.split(",")[0]?.trim()).filter(Boolean);
             sendJson(res, 200, { count: assets.length, assets });
+            return;
+          }
+
+          if (req.method === "GET" && url === "/__veravia_api/ledger") {
+            if (!fs.existsSync(LEDGER_JSONL)) {
+              sendJson(res, 200, { entries: [] });
+              return;
+            }
+            const lines = fs
+              .readFileSync(LEDGER_JSONL, "utf-8")
+              .replace(/\r\n/g, "\n")
+              .split("\n")
+              .map((l) => l.trim())
+              .filter(Boolean);
+            const entries = lines
+              .map((l) => {
+                try {
+                  return JSON.parse(l) as Record<string, unknown>;
+                } catch {
+                  return null;
+                }
+              })
+              .filter(Boolean);
+            sendJson(res, 200, { entries });
+            return;
+          }
+
+          if (req.method === "POST" && url === "/__veravia_api/audit") {
+            const pyExe = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : "python";
+            const result = await new Promise<{ code: number; stdout: string; stderr: string }>((resolve) => {
+              const child = spawn(pyExe, [AUDIT_SCRIPT], { cwd: REPO_ROOT });
+              let stdout = "";
+              let stderr = "";
+              child.stdout.on("data", (d: Buffer) => {
+                stdout += d.toString("utf-8");
+              });
+              child.stderr.on("data", (d: Buffer) => {
+                stderr += d.toString("utf-8");
+              });
+              child.on("close", (code) => resolve({ code: code ?? 1, stdout, stderr }));
+              child.on("error", (err) => resolve({ code: 1, stdout: "", stderr: err.message }));
+            });
+            const errMatch = result.stdout.match(/Errors:\s*(\d+)/);
+            const filesMatch = result.stdout.match(/Files checked:\s*(\d+)/);
+            const notesMatch = result.stdout.match(/Notes:\s*(\d+)/);
+            sendJson(res, 200, {
+              ok: result.code === 0,
+              filesChecked: filesMatch ? Number(filesMatch[1]) : 0,
+              errors: errMatch ? Number(errMatch[1]) : result.code === 0 ? 0 : 1,
+              notes: notesMatch ? Number(notesMatch[1]) : 0,
+              report: result.stdout || result.stderr
+            });
             return;
           }
 

@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public newsletter signup: create-only with strict field validation.
+    // Zero public read, update, or delete access.
+    match /newsletter_subscribers/{docId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'source', 'consent', 'createdAt'])
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() >= 5
+                    && request.resource.data.email.size() <= 160
+                    && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+                    && request.resource.data.consent == true
+                    && request.resource.data.source is string
+                    && request.resource.data.source.size() <= 60;
+      allow read, update, delete: if false;
+    }
+
+    // Public contact & corrections inbox: create-only with field & size limits.
+    // Zero public read, update, or delete access.
+    match /contact_messages/{docId} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'inquiryType', 'message', 'referenceUrl', 'createdAt'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() >= 1
+                    && request.resource.data.name.size() <= 120
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 160
+                    && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+                    && request.resource.data.inquiryType in ['correction', 'pitch', 'rights', 'general']
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 10
+                    && request.resource.data.message.size() <= 3000
+                    && request.resource.data.referenceUrl is string
+                    && request.resource.data.referenceUrl.size() <= 400;
+      allow read, update, delete: if false;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -200,3 +200,53 @@ export async function renderReelMp4(recipe: RenderReelRecipe): Promise<RenderRee
     return { ok: false, error: err instanceof Error ? err.message : "Render request failed" };
   }
 }
+
+export async function fetchRegisteredAssets(): Promise<string[]> {
+  try {
+    const res = await fetch("/__veravia_api/assets");
+    if (!res.ok) return [];
+    const data = (await res.json()) as { assets?: string[] };
+    return data.assets ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export interface BufferLedgerEntry {
+  slug?: string;
+  service?: string;
+  post_id?: string;
+  buffer_post_id?: string;
+  due_at?: string;
+  mode?: string;
+  instagram_type?: string;
+}
+
+export async function fetchBufferLedger(): Promise<BufferLedgerEntry[]> {
+  try {
+    const res = await fetch("/__veravia_api/ledger");
+    if (!res.ok) return [];
+    const data = (await res.json()) as { entries?: BufferLedgerEntry[] };
+    return data.entries ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export interface RepoAuditResult {
+  ok: boolean;
+  filesChecked: number;
+  errors: number;
+  notes: number;
+  report: string;
+}
+
+export async function runRepoAudit(): Promise<RepoAuditResult | null> {
+  try {
+    const res = await fetch("/__veravia_api/audit", { method: "POST" });
+    if (!res.ok) return null;
+    return (await res.json()) as RepoAuditResult;
+  } catch {
+    return null;
+  }
+}

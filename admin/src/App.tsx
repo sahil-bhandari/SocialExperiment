@@ -490,6 +490,7 @@ export default function App() {
       {tab === "pipeline" && (
         <PipelineView
           drafts={vault.drafts}
+          bridgeAvailable={bridgeAvailable}
           onOpenDraft={handleOpenDraft}
           onUpdateStatus={updateStatus}
           onNewDraft={addDraft}
@@ -499,7 +500,11 @@ export default function App() {
       )}
 
       {tab === "schedule" && (
-        <ScheduleView drafts={vault.drafts} onOpenDraft={handleOpenDraft} />
+        <ScheduleView
+          drafts={vault.drafts}
+          bridgeAvailable={bridgeAvailable}
+          onOpenDraft={handleOpenDraft}
+        />
       )}
 
       {tab === "analytics" && (

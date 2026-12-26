@@ -5,6 +5,13 @@ import {
   logEvent,
   type Analytics,
 } from 'firebase/analytics';
+import {
+  addDoc,
+  collection,
+  getFirestore,
+  serverTimestamp,
+  type Firestore,
+} from 'firebase/firestore';
 
 function readFirebaseConfig() {
   const apiKey = import.meta.env.PUBLIC_FIREBASE_API_KEY;
@@ -32,6 +39,7 @@ function readFirebaseConfig() {
 
 let cachedApp: FirebaseApp | null = null;
 let cachedAnalytics: Analytics | null = null;
+let cachedDb: Firestore | null = null;
 
 export function getFirebaseApp(): FirebaseApp | null {
   if (typeof window === 'undefined') return null;
@@ -45,6 +53,15 @@ export function getFirebaseApp(): FirebaseApp | null {
   if (!config) return null;
   cachedApp = initializeApp(config);
   return cachedApp;
+}
+
+export function getFirebaseDb(): Firestore | null {
+  if (typeof window === 'undefined') return null;
+  if (cachedDb) return cachedDb;
+  const app = getFirebaseApp();
+  if (!app) return null;
+  cachedDb = getFirestore(app);
+  return cachedDb;
 }
 
 export async function initFirebaseAnalytics(): Promise<Analytics | null> {
@@ -69,4 +86,40 @@ export async function trackFirebaseEvent(
   const analytics = await initFirebaseAnalytics();
   if (!analytics) return;
   logEvent(analytics, eventName, params);
+}
+
+export async function submitNewsletterSignup(email: string, source = 'newsletter_page'): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) {
+    throw new Error('Subscription service is not configured yet.');
+  }
+  await addDoc(collection(db, 'newsletter_subscribers'), {
+    email: email.trim().toLowerCase(),
+    source,
+    consent: true,
+    createdAt: serverTimestamp(),
+  });
+}
+
+export interface ContactSubmission {
+  name: string;
+  email: string;
+  inquiryType: 'correction' | 'pitch' | 'rights' | 'general';
+  message: string;
+  referenceUrl?: string;
+}
+
+export async function submitContactMessage(payload: ContactSubmission): Promise<void> {
+  const db = getFirebaseDb();
+  if (!db) {
+    throw new Error('Contact form service is not configured yet.');
+  }
+  await addDoc(collection(db, 'contact_messages'), {
+    name: payload.name.trim(),
+    email: payload.email.trim().toLowerCase(),
+    inquiryType: payload.inquiryType,
+    message: payload.message.trim(),
+    referenceUrl: (payload.referenceUrl ?? '').trim(),
+    createdAt: serverTimestamp(),
+  });
 }

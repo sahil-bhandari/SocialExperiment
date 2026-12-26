@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import { countUniqueHashtags } from "../lib/buffer";
 import { hasBlockingErrors } from "../lib/compliance";
+import { runRepoAudit, type RepoAuditResult } from "../lib/repoSync";
 import type { ContentDraft, ContentKind, DraftStatus, Platform } from "../types";
 
 interface PipelineViewProps {
   drafts: ContentDraft[];
+  bridgeAvailable: boolean;
   onOpenDraft: (id: string) => void;
   onUpdateStatus: (id: string, next: DraftStatus) => void;
   onNewDraft: (kind: ContentKind) => void;
@@ -23,6 +25,7 @@ const STAGE_ORDER: { value: DraftStatus; label: string }[] = [
 
 export function PipelineView({
   drafts,
+  bridgeAvailable,
   onOpenDraft,
   onUpdateStatus,
   onNewDraft,
@@ -34,6 +37,15 @@ export function PipelineView({
   const [kindFilter, setKindFilter] = useState<"all" | ContentKind>("all");
   const [platformFilter, setPlatformFilter] = useState<"all" | Platform>("all");
   const [gateNotice, setGateNotice] = useState<string | null>(null);
+  const [auditing, setAuditing] = useState(false);
+  const [auditResult, setAuditResult] = useState<RepoAuditResult | null>(null);
+
+  async function handleRunAudit() {
+    setAuditing(true);
+    const res = await runRepoAudit();
+    setAuditing(false);
+    setAuditResult(res);
+  }
 
   const stageCounts = useMemo(() => {
     const map: Record<DraftStatus, number> = {
@@ -83,15 +95,32 @@ export function PipelineView({
           <p className="brand-eyebrow" style={{ marginBottom: 4 }}>CONTENT PIPELINE</p>
           <h1 className="page-title">Manage Posts &amp; Reels</h1>
         </div>
-        <div className="inline-checks">
-          <button type="button" className="btn" onClick={() => onNewDraft("picture")}>
+        <div className="header-actions">
+          {bridgeAvailable && (
+            <button
+              type="button"
+              className="btn btn-nowrap"
+              disabled={auditing}
+              onClick={() => void handleRunAudit()}
+            >
+              {auditing ? "Auditing…" : "Run Repo Audit"}
+            </button>
+          )}
+          <button type="button" className="btn btn-nowrap" onClick={() => onNewDraft("picture")}>
             + New Picture
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => onNewDraft("reel")}>
+          <button type="button" className="btn btn-primary btn-nowrap" onClick={() => onNewDraft("reel")}>
             + New Reel
           </button>
         </div>
       </div>
+
+      {auditResult && (
+        <div className={`toast ${auditResult.errors > 0 ? "error" : ""}`} role="status" style={{ marginBottom: 14 }}>
+          <strong>Python Editorial &amp; Copyright Audit:</strong> {auditResult.filesChecked} files checked,{" "}
+          {auditResult.errors} errors, {auditResult.notes} notes.
+        </div>
+      )}
 
       <div className="stage-strip">
         {STAGE_ORDER.map((s) => (
